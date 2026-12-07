@@ -1,0 +1,7 @@
+node_modules/
+.build/
+.local/
+__pycache__/
+.animation-cache/
+.animation-work/
+out/

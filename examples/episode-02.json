@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "title": "お茶の温度をたしかめる",
+  "scenes": [
+    {
+      "id": "mistake", "background": "convenience_store", "cast": {"left": "mika", "right": "ren"},
+      "beats": [
+        {"type": "dialogue", "speaker": "left", "ja": "いらっしゃいませ。今日は寒いですね。", "zh": "欢迎光临。今天真冷啊。", "emotion": "happy"},
+        {"type": "dialogue", "speaker": "right", "ja": "そうですね。温かいお茶が欲しいです。", "zh": "是啊，我想买瓶热茶。"},
+        {"type": "pause", "durationMs": 400},
+        {"type": "dialogue", "speaker": "left", "ja": "こちらですね。袋もお付けしますか？", "zh": "这瓶对吧。需要袋子吗？"},
+        {"type": "dialogue", "speaker": "right", "ja": "あれ？ これは冷たいお茶ですよ。", "zh": "咦？这瓶是凉茶啊。", "action": "shake_head"},
+        {"type": "dialogue", "speaker": "left", "ja": "えっ、冷たいですか？ 失礼しました。", "zh": "啊，是凉的吗？真抱歉。", "emotion": "surprised", "action": "nod", "shot": "reaction_closeup"},
+        {"type": "pause", "durationMs": 1100}
+      ]
+    },
+    {
+      "id": "exchange", "background": "convenience_store", "cast": {"left": "mika", "right": "ren"},
+      "beats": [
+        {"type": "dialogue", "speaker": "left", "ja": "温かいお茶はこちらです。", "zh": "热茶是这一瓶。", "emotion": "nervous"},
+        {"type": "dialogue", "speaker": "right", "ja": "はい、それをお願いします。袋も一枚ください。", "zh": "好，就要那个。也请给我一个袋子。", "emotion": "happy", "expression": "neutral"},
+        {"type": "insert", "prop": "shopping_bag", "durationMs": 1450},
+        {"type": "dialogue", "speaker": "left", "ja": "はい、どうぞ。お茶は熱いので、お気を付けください。", "zh": "好的，给您。茶很烫，请小心。", "emotion": "happy"},
+        {"type": "dialogue", "speaker": "right", "ja": "分かりました。ありがとうございます。", "jaReading": "わかりました。ありがとうございます。", "zh": "我知道了，谢谢。", "action": "nod"},
+        {"type": "pause", "durationMs": 1000},
+        {"type": "dialogue", "speaker": "left", "ja": "ありがとうございました。", "zh": "谢谢惠顾。", "expression": "smile"},
+        {"type": "pause", "durationMs": 700}
+      ]
+    }
+  ]
+}

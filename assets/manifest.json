@@ -1,0 +1,31 @@
+{
+  "characters": {
+    "mika": {
+      "voiceKey": "mika", "width": 600, "height": 820, "headPivot": {"x": 300, "y": 340},
+      "body": "mika-body.png",
+      "expressions": {"neutral": "mika-neutral.png", "smile": "mika-smile.png", "surprised": "mika-surprised.png"},
+      "mouths": {"closed": "mika-closed.png", "small": "mika-small.png", "open": "mika-open.png"}
+    },
+    "ren": {
+      "voiceKey": "ren", "width": 600, "height": 820, "headPivot": {"x": 300, "y": 340},
+      "body": "ren-body.png",
+      "expressions": {"neutral": "ren-neutral.png", "smile": "ren-smile.png", "surprised": "ren-surprised.png"},
+      "mouths": {"closed": "ren-closed.png", "small": "ren-small.png", "open": "ren-open.png"}
+    }
+  },
+  "backgrounds": {
+    "convenience_store": {
+      "base": "store.png", "foreground": "counter.png", "locationTags": ["convenience_store"],
+      "supportedShots": ["counter_two_shot", "reaction_closeup", "prop_closeup"]
+    },
+    "reception_room": {
+      "base": "reception.png", "locationTags": ["reception_room", "indoors"],
+      "supportedShots": ["counter_two_shot", "reaction_closeup", "prop_closeup"]
+    }
+  },
+  "props": {
+    "shopping_bag": {"image": "bag.png"},
+    "family_photo": {"image": "family-photo.png"},
+    "embroidered_handkerchief": {"image": "handkerchief.png"}
+  }
+}

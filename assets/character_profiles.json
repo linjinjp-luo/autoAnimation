@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "characters": {
+    "mika": {
+      "displayName": "美香（みか）",
+      "appearance": "深棕色短发，绿色制服，米色领口和名牌",
+      "traits": ["亲切", "细心"],
+      "speech": {"register": "polite", "habits": ["多用です・ます体", "先确认，再给建议"], "examplesJa": ["袋はお付けしますか？", "もう一度ご説明しますね。"]}
+    },
+    "ren": {
+      "displayName": "蓮（れん）",
+      "appearance": "蓝黑色短发，灰蓝外套，双肩包背带",
+      "traits": ["随和", "有礼貌"],
+      "speech": {"register": "polite", "habits": ["常用はい和そうですか承接", "不懂时会礼貌确认"], "examplesJa": ["はい、一枚お願いします。", "そうですか。ありがとうございます。"]}
+    }
+  }
+}
