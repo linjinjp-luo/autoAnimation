@@ -1,0 +1,28 @@
+[validate] deliverables/acceptance/episode-01-revised.json: 2 scene(s), 11 dialogue(s)
+[voice] deliverables/acceptance/episode-01-revised.json /scenes/0/beats/0 scene=checkout beat=0 voice=mika
+[voice] voicevox 254464 samples
+[voice] deliverables/acceptance/episode-01-revised.json /scenes/0/beats/2 scene=checkout beat=2 voice=ren
+[voice] cache hit 110080 samples
+[voice] deliverables/acceptance/episode-01-revised.json /scenes/0/beats/3 scene=checkout beat=3 voice=mika
+[voice] cache hit 143360 samples
+[voice] deliverables/acceptance/episode-01-revised.json /scenes/0/beats/4 scene=checkout beat=4 voice=ren
+[voice] cache hit 102912 samples
+[voice] deliverables/acceptance/episode-01-revised.json /scenes/0/beats/5 scene=checkout beat=5 voice=mika
+[voice] cache hit 173568 samples
+[voice] deliverables/acceptance/episode-01-revised.json /scenes/0/beats/6 scene=checkout beat=6 voice=ren
+[voice] cache hit 220672 samples
+[voice] deliverables/acceptance/episode-01-revised.json /scenes/1/beats/0 scene=payment beat=0 voice=mika
+[voice] cache hit 193024 samples
+[voice] deliverables/acceptance/episode-01-revised.json /scenes/1/beats/1 scene=payment beat=1 voice=ren
+[voice] voicevox 157696 samples
+[voice] deliverables/acceptance/episode-01-revised.json /scenes/1/beats/2 scene=payment beat=2 voice=mika
+node : [voice] /synthesis: timeout after 30000ms; retrying once
+所在位置 行:2 字符: 528
++ ... vised.json; node .build/src/cli/index.js render deliverables/acceptan ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([voice] /synthe...; retrying once:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[diagnostics] E:\workspace5\07-autoAnimation\autoAnimation\deliverables\acceptance\.animation-work\job-PEFHEU
+[voice] deliverables/acceptance/episode-01-revised.json /scenes/1/beats/2 scene=payment beat=2 voice=mika: Error: VOICE
+VOX http://127.0.0.1:50021/synthesis, attempt 2: timeout after 30000ms

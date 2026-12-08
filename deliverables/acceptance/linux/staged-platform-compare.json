@@ -1,0 +1,9 @@
+{
+  "windowsFrames": 1083,
+  "linuxStagedFrames": 1083,
+  "matchExcept": [
+    "audioPath"
+  ],
+  "windowsTimeline": "../windows-clean/family-gift.timeline.json",
+  "linuxTimeline": "staged.timeline.json"
+}

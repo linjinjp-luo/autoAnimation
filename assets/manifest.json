@@ -2,15 +2,27 @@
   "characters": {
     "mika": {
       "voiceKey": "mika", "width": 600, "height": 820, "headPivot": {"x": 300, "y": 340},
-      "body": "mika-body.png",
+      "body": "mika-body.png", "blink": "mika-blink.png", "gesture": {"sleeve": "#377b66", "skin": "#f7ca9e"},
       "expressions": {"neutral": "mika-neutral.png", "smile": "mika-smile.png", "surprised": "mika-surprised.png"},
       "mouths": {"closed": "mika-closed.png", "small": "mika-small.png", "open": "mika-open.png"}
     },
     "ren": {
       "voiceKey": "ren", "width": 600, "height": 820, "headPivot": {"x": 300, "y": 340},
-      "body": "ren-body.png",
+      "body": "ren-body.png", "blink": "ren-blink.png", "gesture": {"sleeve": "#738ba7", "skin": "#f3c49e"},
       "expressions": {"neutral": "ren-neutral.png", "smile": "ren-smile.png", "surprised": "ren-surprised.png"},
       "mouths": {"closed": "ren-closed.png", "small": "ren-small.png", "open": "ren-open.png"}
+    },
+    "aoi": {
+      "voiceKey": "sayo", "width": 600, "height": 820, "headPivot": {"x": 300, "y": 340},
+      "body": "aoi-body.png", "blink": "aoi-blink.png", "gesture": {"sleeve": "#c96a4f", "skin": "#f7ca9e"},
+      "expressions": {"neutral": "aoi-neutral.png", "smile": "aoi-smile.png", "surprised": "aoi-surprised.png"},
+      "mouths": {"closed": "aoi-closed.png", "small": "aoi-small.png", "open": "aoi-open.png"}
+    },
+    "haru": {
+      "voiceKey": "kotaro", "width": 600, "height": 820, "headPivot": {"x": 300, "y": 340},
+      "body": "haru-body.png", "blink": "haru-blink.png", "gesture": {"sleeve": "#478c91", "skin": "#deb08b"},
+      "expressions": {"neutral": "haru-neutral.png", "smile": "haru-smile.png", "surprised": "haru-surprised.png"},
+      "mouths": {"closed": "haru-closed.png", "small": "haru-small.png", "open": "haru-open.png"}
     }
   },
   "backgrounds": {
@@ -19,7 +31,7 @@
       "supportedShots": ["counter_two_shot", "reaction_closeup", "prop_closeup"]
     },
     "reception_room": {
-      "base": "reception.png", "locationTags": ["reception_room", "indoors"],
+      "base": "reception.png", "locationTags": ["reception_room", "indoors"], "maxCast": 3,
       "supportedShots": ["counter_two_shot", "reaction_closeup", "prop_closeup"]
     }
   },

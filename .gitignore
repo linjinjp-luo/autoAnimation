@@ -5,3 +5,5 @@ __pycache__/
 .animation-cache/
 .animation-work/
 out/
+assets/.workbench/
+assets/.workbench-manifest.json*

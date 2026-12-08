@@ -1,0 +1,86 @@
+
+> local-japanese-animation@1.2.0 pretest
+> npm run build
+
+
+> local-japanese-animation@1.2.0 build
+> tsc
+
+
+> local-japanese-animation@1.2.0 test
+> node --test .build/tests/*.test.js
+
+TAP version 13
+# Subtest: mastering raises quiet speech, preserves AAC sample length, and rejects a silent stream
+ok 1 - mastering raises quiet speech, preserves AAC sample length, and rejects a silent stream
+  ---
+  duration_ms: 1956.6246
+  type: 'test'
+  ...
+# Subtest: validates both examples, including UTF-8 BOM
+ok 2 - validates both examples, including UTF-8 BOM
+  ---
+  duration_ms: 2433.6409
+  type: 'test'
+  ...
+# Subtest: locates invalid references, enums, strict fields and subtitle overflow
+ok 3 - locates invalid references, enums, strict fields and subtitle overflow
+  ---
+  duration_ms: 2376.5919
+  type: 'test'
+  ...
+# Subtest: fixed WAVs compile in absolute frames, preserve the tail and reorder after edits
+ok 4 - fixed WAVs compile in absolute frames, preserve the tail and reorder after edits
+  ---
+  duration_ms: 662.0149
+  type: 'test'
+  ...
+# Subtest: V1.2 effects use distinct windows without consuming speech and overrides stay scene-local
+ok 5 - V1.2 effects use distinct windows without consuming speech and overrides stay scene-local
+  ---
+  duration_ms: 10021.3986
+  type: 'test'
+  ...
+# Subtest: V1.2 reports mismatched location, unsupported framing, unknown preset, prop and wide word cards
+ok 6 - V1.2 reports mismatched location, unsupported framing, unknown preset, prop and wide word cards
+  ---
+  duration_ms: 33931.8216
+  type: 'test'
+  ...
+# Subtest: a single PNG can be cast alongside a default character using the same script fields
+ok 7 - a single PNG can be cast alongside a default character using the same script fields
+  ---
+  duration_ms: 2807.7122
+  type: 'test'
+  ...
+# [voice] /audio_query: HTTP 503; retrying once
+# [voice] refreshing unreadable or invalid cache: C:\\Users\\linji\\AppData\\Local\\Temp\\animation-voice-JowH9q\\cache\\a70f017fd32e53560b57eb59f1f05ce0cb923956818ab074daee0bbf98830953.wav
+# [voice] refreshing unreadable or invalid cache: C:\\Users\\linji\\AppData\\Local\\Temp\\animation-voice-JowH9q\\cache\\a70f017fd32e53560b57eb59f1f05ce0cb923956818ab074daee0bbf98830953.wav
+# [voice] /audio_query: timeout after 200ms; retrying once
+# Subtest: VOICEVOX retry, cache identity, corruption recovery, invalid input and CLI timeout
+not ok 8 - VOICEVOX retry, cache identity, corruption recovery, invalid input and CLI timeout
+  ---
+  duration_ms: 73415.6174
+  type: 'test'
+  location: 'E:\\workspace5\\07-autoAnimation\\autoAnimation\\.local\\AC13 Windows 干净\\.build\\tests\\voice.test.js:12:1'
+  failureType: 'testCodeFailure'
+  error: 'VOICEVOX http://127.0.0.1:20235/audio_query, attempt 2: timeout after 200ms'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    Voicevox.request (file:///E:/workspace5/07-autoAnimation/autoAnimation/.local/AC13%20Windows%20%E5%B9%B2%E5%87%80/.build/src/voice/index.js:81:27)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Voicevox.synthesize (file:///E:/workspace5/07-autoAnimation/autoAnimation/.local/AC13%20Windows%20%E5%B9%B2%E5%87%80/.build/src/voice/index.js:109:23)
+    async Object.obtain (file:///E:/workspace5/07-autoAnimation/autoAnimation/.local/AC13%20Windows%20%E5%B9%B2%E5%87%80/.build/src/voice/index.js:184:38)
+    async TestContext.<anonymous> (file:///E:/workspace5/07-autoAnimation/autoAnimation/.local/AC13%20Windows%20%E5%B9%B2%E5%87%80/.build/tests/voice.test.js:138:27)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 7
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 76206.3114

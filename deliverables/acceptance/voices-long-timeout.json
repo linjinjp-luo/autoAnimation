@@ -1,0 +1,41 @@
+{
+    "voices":  {
+                   "mika":  {
+                                "provider":  "voicevox",
+                                "speaker":  2,
+                                "speed":  0.90,
+                                "ageGroup":  "adult",
+                                "voicePresentation":  "feminine",
+                                "label":  "四国めたん・ノーマル",
+                                "credit":  "VOICEVOX:四国めたん"
+                            },
+                   "ren":  {
+                               "provider":  "voicevox",
+                               "speaker":  11,
+                               "speed":  0.90,
+                               "ageGroup":  "adult",
+                               "voicePresentation":  "masculine",
+                               "label":  "玄野武宏・ノーマル",
+                               "credit":  "VOICEVOX:玄野武宏(CV:ガロ)"
+                           },
+                   "kotaro":  {
+                                  "provider":  "voicevox",
+                                  "speaker":  12,
+                                  "speed":  0.90,
+                                  "ageGroup":  "childlike",
+                                  "voicePresentation":  "masculine",
+                                  "label":  "白上虎太郎・ふつう",
+                                  "credit":  "VOICEVOX:白上虎太郎(CV:可愛ユウ)"
+                              },
+                   "sayo":  {
+                                "provider":  "voicevox",
+                                "speaker":  46,
+                                "speed":  0.90,
+                                "ageGroup":  "childlike",
+                                "voicePresentation":  "feminine",
+                                "label":  "小夜/SAYO・ノーマル",
+                                "credit":  "VOICEVOX:小夜/SAYO"
+                            }
+               },
+    "timeoutMs":  120000
+}

@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 2,
+  "title": "家族の写真と中国のお土産",
+  "scenes": [
+    {
+      "id": "会客室",
+      "background": "reception_room",
+      "locationTag": "indoors",
+      "cast": [
+        {
+          "id": "li",
+          "displayName": "李",
+          "assetId": "ren",
+          "position": "left",
+          "voiceKey": "ren"
+        },
+        {
+          "id": "tanaka",
+          "displayName": "田中",
+          "assetId": "aoi",
+          "position": "right"
+        },
+        {
+          "id": "ono",
+          "displayName": "小野",
+          "assetId": "mika",
+          "position": "center",
+          "voiceKey": "mika"
+        }
+      ],
+      "autoMotion": "on",
+      "props": [
+        {
+          "id": "photo",
+          "assetId": "family_photo"
+        },
+        {
+          "id": "gift",
+          "assetId": "embroidered_handkerchief"
+        }
+      ],
+      "beats": [
+        {
+          "type": "dialogue",
+          "speaker": "ono",
+          "ja": "李さん、田中さん、よくいらっしゃいました。どうぞ、お掛けください。",
+          "zh": "李、田中，欢迎你们来。请坐。",
+          "action": "idle",
+          "shot": "counter_two_shot",
+          "addressees": [
+            "li",
+            "tanaka"
+          ]
+        },
+        {
+          "type": "dialogue",
+          "speaker": "li",
+          "ja": "おじゃまします。壁の写真は何ですか？",
+          "zh": "打扰了。墙上是什么照片？",
+          "action": "idle",
+          "shot": "counter_two_shot",
+          "addressees": [
+            "ono"
+          ]
+        },
+        {
+          "type": "dialogue",
+          "speaker": "ono",
+          "ja": "家族の写真です。去年の夏に撮りました。",
+          "zh": "这是我家人的照片。去年夏天拍的。",
+          "action": "idle",
+          "shot": "counter_two_shot",
+          "teaching": {
+            "term": "写真",
+            "reading": "しゃしん",
+            "zh": "照片",
+            "pos": "noun",
+            "trigger": "line_start",
+            "durationMs": 1400,
+            "effect": "card"
+          },
+          "performance": {
+            "actors": [
+              {
+                "actor": "ono",
+                "start": 0,
+                "end": 1,
+                "action": "show_prop",
+                "prop": "photo"
+              }
+            ],
+            "props": [
+              {
+                "type": "hold",
+                "prop": "photo",
+                "actor": "ono",
+                "at": 0
+              },
+              {
+                "type": "stow",
+                "prop": "photo",
+                "at": 0.96
+              }
+            ],
+            "camera": [
+              {
+                "type": "prop_closeup",
+                "prop": "photo",
+                "at": 0
+              },
+              {
+                "type": "group",
+                "at": 0.42
+              }
+            ]
+          }
+        },
+        {
+          "type": "dialogue",
+          "speaker": "li",
+          "ja": "すてきですね。今日は中国のお土産を持ってきました。",
+          "zh": "真不错。今天我带了份中国的伴手礼。",
+          "action": "idle",
+          "shot": "counter_two_shot",
+          "performance": {
+            "props": [
+              {
+                "type": "hold",
+                "prop": "gift",
+                "actor": "li",
+                "at": 0.55
+              }
+            ]
+          }
+        },
+        {
+          "type": "dialogue",
+          "speaker": "li",
+          "ja": "小野さん、これ、どうぞ。",
+          "zh": "小野，这个请收下。",
+          "action": "idle",
+          "shot": "counter_two_shot",
+          "addressees": [
+            "ono"
+          ],
+          "performance": {
+            "actors": [
+              {
+                "actor": "li",
+                "start": 0.15,
+                "end": 0.71,
+                "action": "reach",
+                "prop": "gift"
+              },
+              {
+                "actor": "ono",
+                "start": 0.32,
+                "end": 0.82,
+                "action": "receive",
+                "prop": "gift"
+              },
+              {
+                "actor": "tanaka",
+                "start": 0.36,
+                "end": 0.85,
+                "expression": "surprised"
+              }
+            ],
+            "props": [
+              {
+                "type": "handoff",
+                "prop": "gift",
+                "from": "li",
+                "to": "ono",
+                "at": 0.54
+              }
+            ],
+            "camera": [
+              {
+                "type": "group",
+                "at": 0
+              }
+            ]
+          }
+        },
+        {
+          "type": "dialogue",
+          "speaker": "li",
+          "ja": "スワトウのハンカチです。",
+          "zh": "这是汕头的手帕。",
+          "action": "idle",
+          "shot": "counter_two_shot",
+          "performance": {
+            "camera": [
+              {
+                "type": "prop_closeup",
+                "prop": "gift",
+                "at": 0
+              },
+              {
+                "type": "group",
+                "at": 0.68
+              }
+            ]
+          }
+        },
+        {
+          "type": "dialogue",
+          "speaker": "ono",
+          "ja": "まあ、きれいな刺しゅうですね。大切に使います。ありがとうございます。",
+          "zh": "哎呀，多漂亮的刺绣啊。我会好好珍惜。谢谢你！",
+          "expression": "smile",
+          "action": "idle",
+          "shot": "counter_two_shot"
+        }
+      ]
+    }
+  ]
+}

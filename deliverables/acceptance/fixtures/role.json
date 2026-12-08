@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "title": "コンビニで袋をもらう",
+  "scenes": [
+    {
+      "id": "checkout",
+      "background": "convenience_store",
+      "cast": {
+        "left": "missing",
+        "right": "ren"
+      },
+      "beats": [
+        {
+          "type": "dialogue",
+          "speaker": "left",
+          "ja": "いらっしゃいませ。",
+          "zh": "欢迎光临。",
+          "emotion": "happy"
+        },
+        {
+          "type": "pause",
+          "durationMs": 450
+        },
+        {
+          "type": "dialogue",
+          "speaker": "right",
+          "ja": "このお弁当とお茶をお願いします。",
+          "zh": "我要这份便当和这瓶茶。"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "left",
+          "ja": "はい。お弁当は温めますか？",
+          "zh": "好的。便当要加热吗？"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "right",
+          "ja": "はい、温めてください。",
+          "zh": "好，请帮我加热。",
+          "action": "nod"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "left",
+          "ja": "袋はお付けしますか？ 一枚三円です。",
+          "zh": "需要袋子吗？一个三日元。"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "right",
+          "ja": "あ、三円ですか。じゃあ、一枚お願いします。",
+          "spokenJa": "あ、さんえんですか。じゃあ、いちまいお願いします。",
+          "zh": "啊，三日元吗？那请给我一个。",
+          "emotion": "surprised",
+          "shot": "reaction_closeup"
+        },
+        {
+          "type": "pause",
+          "durationMs": 650
+        },
+        {
+          "type": "insert",
+          "prop": "shopping_bag",
+          "durationMs": 1900
+        }
+      ]
+    },
+    {
+      "id": "payment",
+      "background": "convenience_store",
+      "cast": {
+        "left": "mika",
+        "right": "ren"
+      },
+      "beats": [
+        {
+          "type": "dialogue",
+          "speaker": "left",
+          "ja": "お待たせしました。熱いので、気を付けてくださいね。",
+          "zh": "让您久等了。便当很烫，请小心。",
+          "expression": "smile"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "right",
+          "ja": "ありがとうございます。カードで払えますか？",
+          "zh": "谢谢。可以刷卡吗？"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "left",
+          "ja": "はい、ここにカードを置いてください。",
+          "zh": "可以，请把卡放在这里。",
+          "action": "nod"
+        },
+        {
+          "type": "pause",
+          "durationMs": 700
+        },
+        {
+          "type": "dialogue",
+          "speaker": "right",
+          "ja": "はい、分かりました。",
+          "zh": "好，我知道了。"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "left",
+          "ja": "ありがとうございました。またお越しください。",
+          "zh": "谢谢惠顾，欢迎再来。",
+          "emotion": "happy"
+        },
+        {
+          "type": "pause",
+          "durationMs": 900
+        }
+      ]
+    }
+  ]
+}

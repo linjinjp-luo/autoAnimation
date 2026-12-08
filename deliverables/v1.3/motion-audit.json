@@ -1,0 +1,21 @@
+{
+  "framePairs": [
+    [
+      0,
+      16
+    ],
+    [
+      0,
+      26
+    ]
+  ],
+  "pixelThreshold": 12,
+  "motionOnChangedPixels": [
+    35161,
+    43109
+  ],
+  "motionOffChangedPixels": [
+    4,
+    4
+  ]
+}

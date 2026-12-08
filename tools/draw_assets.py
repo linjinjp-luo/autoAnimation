@@ -97,12 +97,17 @@ def store():
     art.save('counter.png')
 
 
-def character(name, clerk):
+def character(name, clerk, blink_only=False):
     skin, shade, ink = ('#f7ca9e', '#e4a784', '#473238') if clerk else ('#f3c49e', '#dfa482', '#39323d')
     hair = '#52352f' if clerk else '#343440'
     light = '#785047' if clerk else '#535260'
     jacket = '#377b66' if clerk else '#738ba7'
     outline = '#264a43' if clerk else '#3c5069'
+    if name == 'aoi':
+        hair, light, jacket, outline = '#622f27', '#a4604b', '#c96a4f', '#713e34'
+    elif name == 'haru':
+        skin, shade = '#deb08b', '#c89170'
+        hair, light, jacket, outline = '#282d38', '#526171', '#478c91', '#29525a'
     art = Art(600, 820)
     art.ellipse((124, 760, 477, 811), '#314940')
     art.ellipse((121, 372, 477, 782), outline)
@@ -115,16 +120,21 @@ def character(name, clerk):
     art.box((310, 484, 438, 541), jacket, 8)
     if clerk:
         art.box((325, 495, 422, 526), '#f2d99f', 6)
-        art.text((349, 495), 'みか', 21, '#315749')
+        art.text((349, 495), 'あおい' if name == 'aoi' else 'みか', 21, '#315749')
     else:
-        art.line([(180, 435), (206, 599), (214, 749)], '#445a77', 27)
-        art.line([(421, 436), (397, 597), (386, 749)], '#445a77', 27)
+        strap = '#315a62' if name == 'haru' else '#445a77'
+        art.line([(180, 435), (206, 599), (214, 749)], strap, 27)
+        art.line([(421, 436), (397, 597), (386, 749)], strap, 27)
     art.line([(151, 554), (180, 632), (224, 695)], outline, 5)
     art.line([(452, 554), (417, 632), (375, 695)], outline, 5)
-    art.save(f'{name}-body.png')
+    if not blink_only:
+        art.save(f'{name}-body.png')
 
-    for face in ('neutral', 'smile', 'surprised'):
+    for face in ('blink',) if blink_only else ('neutral', 'smile', 'surprised', 'blink'):
         art = Art(600, 820)
+        if name == 'aoi':
+            art.ellipse((343, 12, 465, 133), ink)
+            art.ellipse((349, 18, 458, 124), hair)
         art.ellipse((147, 54, 452, 367), ink)
         art.ellipse((155, 63, 445, 359), hair)
         if clerk:
@@ -153,14 +163,21 @@ def character(name, clerk):
                 art.arc((x - 8, 178, x + 29, 199), 185, 340, ink, 6)
                 art.ellipse((x - 6, 213, x + 31, 251), '#fff2d8')
                 art.ellipse((x + 4, 216, x + 23, 245), ink)
-            elif face == 'smile':
+            elif face in ('smile', 'blink'):
                 art.line([(x - 3, 202), (x + 9, 198), (x + 26, 201)], ink, 5)
                 art.arc((x - 4, 219, x + 29, 246), 184, 351, ink, 6)
             else:
                 art.line([(x - 3, 201), (x + 9, 198), (x + 26, 201)], ink, 5)
                 art.ellipse((x + 1, 218, x + 22, 247), ink)
                 art.ellipse((x + 5, 222, x + 12, 229), '#fff3d8')
+        if name == 'haru':
+            for x in (207, 324):
+                art.draw('rounded_rectangle', (x, 207, x + 66, 255), None,
+                         radius=15 * SCALE, outline='#355568', width=5 * SCALE)
+            art.line([(273, 226), (299, 222), (324, 226)], '#355568', 5)
         art.save(f'{name}-{face}.png')
+    if blink_only:
+        return
     for shape in ('closed', 'small', 'open'):
         art = Art(600, 820)
         if shape == 'closed':
@@ -259,10 +276,34 @@ def teaching_props():
     art.save('handkerchief.png')
 
 
+def character_preview():
+    sheet = Art(1280, 525)
+    sheet.box((0, 0, 1279, 524), '#eae4d6')
+    for index, (name, label, color) in enumerate([
+        ('mika', '美香', '#d5e3ce'), ('ren', '蓮', '#dae4ee'),
+        ('aoi', '葵', '#efdbca'), ('haru', '陽', '#d1e4e0'),
+    ]):
+        x = 22 + index * 317
+        sheet.box((x, 22, x + 285, 503), color, 22)
+        with Image.open(ROOT / f'{name}-body.png') as body:
+            portrait = body.copy()
+        for layer in ('neutral', 'closed'):
+            with Image.open(ROOT / f'{name}-{layer}.png') as image:
+                portrait.alpha_composite(image)
+        portrait.thumbnail((266 * SCALE, 392 * SCALE), Image.Resampling.LANCZOS)
+        sheet.image.alpha_composite(portrait, ((x + 142) * SCALE - portrait.width // 2, 31 * SCALE))
+        sheet.text((x + 36, 420), label, 32, '#213b36')
+        sheet.text((x + 36, 460), name, 20, '#34534b')
+    sheet.save('character-preview.png')
+
+
 if __name__ == '__main__':
     store()
     character('mika', True)
     character('ren', False)
+    character('aoi', True)
+    character('haru', False)
+    character_preview()
     bag()
     reception()
     teaching_props()

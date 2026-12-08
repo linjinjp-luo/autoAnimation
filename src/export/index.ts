@@ -14,7 +14,9 @@ import {ffmpeg, ffprobe, run} from './process.js';
 
 type Options = {
   file: string; assetFile: string; out: string; voice?: Adapter; config?: string;
+  onProgress?: (stage: RenderStage, completed?: number, total?: number) => void;
 };
+export type RenderStage = 'validate' | 'voice' | 'timeline' | 'picture' | 'mux' | 'verify';
 type Stream = {
   codec_type: string; codec_name: string; width?: number; height?: number; avg_frame_rate?: string;
   pix_fmt?: string; nb_frames?: string; sample_rate?: string; channels?: number;
@@ -55,7 +57,8 @@ async function buildAudio(timeline: Timeline, root: string, target: string) {
   }
 }
 
-async function renderPicture(job: string, assets: Awaited<ReturnType<typeof loadAssets>>, timeline: Timeline, output: string) {
+async function renderPicture(job: string, assets: Awaited<ReturnType<typeof loadAssets>>, timeline: Timeline, output: string,
+  onProgress?: Options['onProgress']) {
   const publicDir = join(job, 'public');
   await mkdir(publicDir);
   const paths = new Map<string, string>();
@@ -66,7 +69,12 @@ async function renderPicture(job: string, assets: Awaited<ReturnType<typeof load
   }
   const manifest = structuredClone(assets.manifest) as Manifest;
   for (const character of Object.values(manifest.characters)) {
+    if ('image' in character) {
+      character.image = paths.get(character.image)!;
+      continue;
+    }
     character.body = paths.get(character.body)!;
+    if (character.blink) character.blink = paths.get(character.blink)!;
     for (const key of Object.keys(character.expressions) as (keyof typeof character.expressions)[]) {
       character.expressions[key] = paths.get(character.expressions[key]!)!;
     }
@@ -96,20 +104,27 @@ async function renderPicture(job: string, assets: Awaited<ReturnType<typeof load
   }
   const inputProps: RenderProps = {timeline, assets: manifest, captions, teachingLabels};
   const browserExecutable = process.env.CHROME_PATH ?? null;
+  const timeoutSetting = process.env.REMOTION_BROWSER_TIMEOUT_MS;
+  const timeoutInMilliseconds = timeoutSetting === undefined ? undefined : Number(timeoutSetting);
+  if (timeoutSetting !== undefined &&
+      (!/^\d+$/.test(timeoutSetting) || Number(timeoutSetting) < 1 || Number(timeoutSetting) > 2_147_483_647)) {
+    throw new Error('REMOTION_BROWSER_TIMEOUT_MS must be a positive integer in milliseconds (maximum 2147483647)');
+  }
   const serveUrl = await bundle({
     entryPoint: fileURLToPath(new URL('../render/index.js', import.meta.url)),
     outDir: join(job, 'bundle'), publicDir, onProgress: () => {},
   });
-  const composition = await selectComposition({serveUrl, id: 'Episode', inputProps, browserExecutable});
+  const composition = await selectComposition({serveUrl, id: 'Episode', inputProps, browserExecutable, timeoutInMilliseconds});
   let progress = -1;
   await renderMedia({
-    serveUrl, composition, inputProps, browserExecutable, outputLocation: output,
+    serveUrl, composition, inputProps, browserExecutable, timeoutInMilliseconds, outputLocation: output,
     codec: 'h264', pixelFormat: 'yuv420p', colorSpace: 'bt709', muted: true, crf: 18, concurrency: 4,
     onProgress: ({progress: fraction}) => {
       const percent = Math.floor(fraction * 10) * 10;
       if (percent > progress) {
         progress = percent;
         console.log(`[picture] ${percent}%`);
+        onProgress?.('picture', percent, 100);
       }
     },
   });
@@ -140,10 +155,12 @@ async function publish(job: string, video: string, timeline: string, out: string
 }
 
 export async function renderEpisode(options: Options) {
+  options.onProgress?.('validate');
   const {script, assets, captions, catalog, voiceKeys} = await prepareEpisode(options.file, options.assetFile, options.config);
   console.log(`[validate] ${options.file}: ${script.scenes.length} scene(s), ${captions.size} dialogue(s)`);
   const used = new Set(voiceKeys.values());
   const adapterName = options.voice ?? 'voicevox';
+  options.onProgress?.('voice', 0, captions.size);
   const adapter = await setupVoice(adapterName, options.config, used, catalog);
   const destination = resolve(options.out);
   await mkdir(dirname(destination), {recursive: true});
@@ -184,11 +201,13 @@ export async function renderEpisode(options: Options) {
             const {sampleCount, mouthFrames, cacheHit} = await adapter.obtain(beat.spokenJa ?? beat.ja, voiceKey, target, cache);
             console.log(`[voice] ${cacheHit ? 'cache hit' : adapterName} ${sampleCount} samples`);
             clips.set(`${sceneIndex}:${index}`, {sampleCount, mouthFrames, audioPath: relative(root, target).replaceAll('\\', '/')});
+            options.onProgress?.('voice', clips.size, captions.size);
           } catch (error) {
             throw new VoiceFailure(`${label}: ${String(error)}`);
           }
         }
       }
+      options.onProgress?.('timeline');
       const timeline = compileTimeline(script, clips, captions, voiceKeys);
       const stagedTimeline = join(job, 'episode.timeline.json');
       await writeFile(stagedTimeline, JSON.stringify(timeline, null, 2) + '\n');
@@ -196,9 +215,11 @@ export async function renderEpisode(options: Options) {
       const picture = join(job, 'picture.mp4');
       await buildAudio(timeline, root, pcm);
       console.log(`[picture] ${timeline.totalFrames} frames`);
-      await renderPicture(job, assets, timeline, picture);
+      options.onProgress?.('picture', 0, 100);
+      await renderPicture(job, assets, timeline, picture, options.onProgress);
       const video = join(job, 'episode.mp4');
       console.log('[mux] H.264 + AAC');
+      options.onProgress?.('mux');
       await run(ffmpeg(), ['-hide_banner', '-v', 'error', '-nostdin', '-y', '-i', picture,
         '-f', 's16le', '-ar', String(SAMPLE_RATE), '-ac', '1', '-i', pcm,
         '-map', '0:v:0', '-map', '1:a:0', '-c:v', 'copy',
@@ -207,6 +228,7 @@ export async function renderEpisode(options: Options) {
         '-metadata', `title=${script.title}`,
         ...(adapter.credits.length ? ['-metadata', `comment=${adapter.credits.join(' / ')}`] : []),
         '-movie_timescale', String(SAMPLE_RATE), '-movflags', '+faststart', video]);
+      options.onProgress?.('verify');
       const inspection = await probe(video, timeline.totalFrames);
       if (clips.size) await checkAudibility(video);
       await writeFile(join(job, 'ffprobe.json'), JSON.stringify(inspection, null, 2) + '\n');

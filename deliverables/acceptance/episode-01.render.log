@@ -1,0 +1,44 @@
+[validate] examples/episode-01.json: 2 scene(s), 11 dialogue(s)
+[voice] examples/episode-01.json /scenes/0/beats/0 scene=checkout beat=0 voice=mika
+[voice] voicevox 57856 samples
+[voice] examples/episode-01.json /scenes/0/beats/2 scene=checkout beat=2 voice=ren
+[voice] voicevox 110080 samples
+[voice] examples/episode-01.json /scenes/0/beats/3 scene=checkout beat=3 voice=mika
+[voice] voicevox 143360 samples
+[voice] examples/episode-01.json /scenes/0/beats/4 scene=checkout beat=4 voice=ren
+[voice] voicevox 102912 samples
+[voice] examples/episode-01.json /scenes/0/beats/5 scene=checkout beat=5 voice=mika
+[voice] voicevox 173568 samples
+[voice] examples/episode-01.json /scenes/0/beats/6 scene=checkout beat=6 voice=ren
+[voice] voicevox 220672 samples
+[voice] examples/episode-01.json /scenes/1/beats/0 scene=payment beat=0 voice=mika
+[voice] voicevox 193024 samples
+[voice] examples/episode-01.json /scenes/1/beats/1 scene=payment beat=1 voice=ren
+[voice] voicevox 157696 samples
+[voice] examples/episode-01.json /scenes/1/beats/2 scene=payment beat=2 voice=mika
+[voice] voicevox 136704 samples
+[voice] examples/episode-01.json /scenes/1/beats/4 scene=payment beat=4 voice=ren
+node : [voice] /audio_query: timeout after 30000ms; retrying once
+所在位置 行:2 字符: 280
++ ... ode-02')) { node .build/src/cli/index.js render "examples/$name.json" ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([voice] /audio_...; retrying once:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[voice] voicevox 83968 samples
+[voice] examples/episode-01.json /scenes/1/beats/5 scene=payment beat=5 voice=mika
+[voice] voicevox 156160 samples
+[picture] 1104 frames
+[picture] 0%
+[picture] 10%
+[picture] 20%
+[picture] 30%
+[picture] 40%
+[picture] 50%
+[picture] 60%
+[picture] 70%
+[picture] 80%
+[picture] 90%
+[picture] 100%
+[mux] H.264 + AAC
+[done] E:\workspace5\07-autoAnimation\autoAnimation\deliverables\episode-01.mp4 (1104 frames); timeline E:\workspace5\07-autoAnimation\autoAnimation\deliverables\episode-01.timeline.json

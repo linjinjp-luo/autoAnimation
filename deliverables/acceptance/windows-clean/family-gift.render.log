@@ -1,0 +1,45 @@
+
+> local-japanese-animation@1.2.0 precli
+> npm run build
+
+
+> local-japanese-animation@1.2.0 build
+> tsc
+
+
+> local-japanese-animation@1.2.0 cli
+> node .build/src/cli/index.js render examples/family-gift.json --assets assets/manifest.json --out E:\workspace5\07-autoAnimation\autoAnimation\deliverables\acceptance\windows-clean/family-gift.mp4
+
+[validate] examples/family-gift.json: 2 scene(s), 9 dialogue(s)
+[voice] examples/family-gift.json /scenes/0/beats/0 scene=visit beat=0 voice=mika
+[voice] cache hit 174080 samples
+[voice] examples/family-gift.json /scenes/0/beats/1 scene=visit beat=1 voice=ren
+[voice] cache hit 141824 samples
+[voice] examples/family-gift.json /scenes/0/beats/2 scene=visit beat=2 voice=mika
+[voice] cache hit 167424 samples
+[voice] examples/family-gift.json /scenes/0/beats/4 scene=visit beat=4 voice=ren
+[voice] cache hit 194560 samples
+[voice] examples/family-gift.json /scenes/0/beats/5 scene=visit beat=5 voice=mika
+[voice] cache hit 197632 samples
+[voice] examples/family-gift.json /scenes/1/beats/0 scene=practice beat=0 voice=mika
+[voice] cache hit 165888 samples
+[voice] examples/family-gift.json /scenes/1/beats/1 scene=practice beat=1 voice=kotaro
+[voice] cache hit 196608 samples
+[voice] examples/family-gift.json /scenes/1/beats/2 scene=practice beat=2 voice=mika
+[voice] cache hit 100352 samples
+[voice] examples/family-gift.json /scenes/1/beats/3 scene=practice beat=3 voice=kotaro
+[voice] cache hit 138752 samples
+[picture] 1083 frames
+[picture] 0%
+[picture] 10%
+[picture] 20%
+[picture] 30%
+[picture] 40%
+[picture] 50%
+[picture] 60%
+[picture] 70%
+[picture] 80%
+[picture] 90%
+[picture] 100%
+[mux] H.264 + AAC
+[done] E:\workspace5\07-autoAnimation\autoAnimation\deliverables\acceptance\windows-clean\family-gift.mp4 (1083 frames); timeline E:\workspace5\07-autoAnimation\autoAnimation\deliverables\acceptance\windows-clean\family-gift.timeline.json

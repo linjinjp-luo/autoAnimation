@@ -1,0 +1,73 @@
+
+> local-japanese-animation@1.2.0 pretest
+> npm run build
+
+
+> local-japanese-animation@1.2.0 build
+> tsc
+
+
+> local-japanese-animation@1.2.0 test
+> node --test .build/tests/*.test.js
+
+TAP version 13
+# Subtest: mastering raises quiet speech, preserves AAC sample length, and rejects a silent stream
+ok 1 - mastering raises quiet speech, preserves AAC sample length, and rejects a silent stream
+  ---
+  duration_ms: 1604.4336
+  type: 'test'
+  ...
+# Subtest: validates both examples, including UTF-8 BOM
+ok 2 - validates both examples, including UTF-8 BOM
+  ---
+  duration_ms: 217.7596
+  type: 'test'
+  ...
+# Subtest: locates invalid references, enums, strict fields and subtitle overflow
+ok 3 - locates invalid references, enums, strict fields and subtitle overflow
+  ---
+  duration_ms: 109.1752
+  type: 'test'
+  ...
+# Subtest: fixed WAVs compile in absolute frames, preserve the tail and reorder after edits
+ok 4 - fixed WAVs compile in absolute frames, preserve the tail and reorder after edits
+  ---
+  duration_ms: 28.6228
+  type: 'test'
+  ...
+# Subtest: V1.2 effects use distinct windows without consuming speech and overrides stay scene-local
+ok 5 - V1.2 effects use distinct windows without consuming speech and overrides stay scene-local
+  ---
+  duration_ms: 408.8523
+  type: 'test'
+  ...
+# Subtest: V1.2 reports mismatched location, unsupported framing, unknown preset, prop and wide word cards
+ok 6 - V1.2 reports mismatched location, unsupported framing, unknown preset, prop and wide word cards
+  ---
+  duration_ms: 6209.1108
+  type: 'test'
+  ...
+# Subtest: a single PNG can be cast alongside a default character using the same script fields
+ok 7 - a single PNG can be cast alongside a default character using the same script fields
+  ---
+  duration_ms: 1352.0952
+  type: 'test'
+  ...
+# [voice] /audio_query: HTTP 503; retrying once
+# [voice] refreshing unreadable or invalid cache: C:\\Users\\linji\\AppData\\Local\\Temp\\animation-voice-tR6oTP\\cache\\ef4f9d15edf6f49be9bea6df2a951ae6b48b134b5ff667256e57629d6cf62f70.wav
+# [voice] refreshing unreadable or invalid cache: C:\\Users\\linji\\AppData\\Local\\Temp\\animation-voice-tR6oTP\\cache\\ef4f9d15edf6f49be9bea6df2a951ae6b48b134b5ff667256e57629d6cf62f70.wav
+# Subtest: VOICEVOX retry, cache identity, corruption recovery, invalid input and CLI timeout
+ok 8 - VOICEVOX retry, cache identity, corruption recovery, invalid input and CLI timeout
+  ---
+  duration_ms: 11918.9192
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12964.6023

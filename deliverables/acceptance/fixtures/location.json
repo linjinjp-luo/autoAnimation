@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "title": "家族の写真と中国のお土産",
+  "scenes": [
+    {
+      "id": "visit",
+      "background": "reception_room",
+      "locationTag": "outdoors",
+      "cast": {
+        "left": "mika",
+        "right": "ren"
+      },
+      "beats": [
+        {
+          "type": "dialogue",
+          "speaker": "left",
+          "ja": "よく来てくださいました。どうぞ、お掛けください。",
+          "zh": "欢迎你来。请坐。",
+          "emotion": "happy"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "right",
+          "ja": "おじゃまします。この写真は何ですか？",
+          "zh": "打扰了。这是什么照片？"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "left",
+          "ja": "家族の写真です。去年の夏に撮りました。",
+          "zh": "这是我家人的照片。去年夏天拍的。",
+          "teaching": {
+            "term": "写真",
+            "reading": "しゃしん",
+            "zh": "照片",
+            "pos": "noun",
+            "trigger": "line_end",
+            "durationMs": 1400,
+            "effect": "prop_closeup",
+            "prop": "family_photo"
+          }
+        },
+        {
+          "type": "pause",
+          "durationMs": 450
+        },
+        {
+          "type": "dialogue",
+          "speaker": "right",
+          "ja": "すてきですね。これは中国のお土産です。どうぞ。",
+          "spokenJa": "すてきですね。これはちゅうごくのおみやげです。どうぞ。",
+          "zh": "真不错。这是从中国带来的礼物。请收下。",
+          "action": "nod",
+          "teaching": {
+            "term": "お土産",
+            "reading": "おみやげ",
+            "zh": "伴手礼",
+            "pos": "noun",
+            "trigger": "line_end",
+            "durationMs": 1200,
+            "effect": "action_demo",
+            "prop": "embroidered_handkerchief"
+          }
+        },
+        {
+          "type": "dialogue",
+          "speaker": "left",
+          "ja": "まあ、きれいな刺しゅうですね。ありがとうございます。",
+          "zh": "哎呀，多漂亮的刺绣。谢谢你。",
+          "emotion": "surprised",
+          "shot": "reaction_closeup"
+        },
+        {
+          "type": "pause",
+          "durationMs": 500
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "background": "reception_room",
+      "locationTag": "indoors",
+      "cast": {
+        "left": "mika",
+        "right": "ren"
+      },
+      "voiceOverrides": {
+        "right": "kotaro"
+      },
+      "beats": [
+        {
+          "type": "dialogue",
+          "speaker": "left",
+          "ja": "では、このハンカチを渡す練習をしましょう。",
+          "zh": "那么，我们来练习把这块手帕递过去。",
+          "teaching": {
+            "term": "渡す",
+            "reading": "わたす",
+            "zh": "递给、交给",
+            "pos": "verb",
+            "trigger": "line_start",
+            "durationMs": 5000,
+            "effect": "action_demo",
+            "prop": "embroidered_handkerchief"
+          }
+        },
+        {
+          "type": "dialogue",
+          "speaker": "right",
+          "ja": "はい。大きいハンカチと小さいハンカチがあります。",
+          "zh": "好的。有一块大手帕和一块小手帕。",
+          "teaching": {
+            "term": "大きい",
+            "reading": "おおきい",
+            "zh": "大的",
+            "pos": "adjective",
+            "trigger": "line_start",
+            "durationMs": 2250,
+            "effect": "size_compare",
+            "prop": "embroidered_handkerchief"
+          }
+        },
+        {
+          "type": "dialogue",
+          "speaker": "left",
+          "ja": "小さいほうをお願いします。",
+          "zh": "请把小的那块递给我。",
+          "expression": "smile",
+          "teaching": {
+            "term": "小さい",
+            "reading": "ちいさい",
+            "zh": "小的",
+            "pos": "adjective",
+            "trigger": "line_end",
+            "durationMs": 900,
+            "effect": "card"
+          }
+        },
+        {
+          "type": "dialogue",
+          "speaker": "right",
+          "ja": "はい、こちらです。どうぞ。",
+          "zh": "好的，是这块。请收下。",
+          "action": "nod"
+        },
+        {
+          "type": "pause",
+          "durationMs": 750
+        }
+      ]
+    }
+  ]
+}

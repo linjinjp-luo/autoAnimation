@@ -1,0 +1,35 @@
+[validate] examples/episode-02.json: 2 scene(s), 10 dialogue(s)
+[voice] examples/episode-02.json /scenes/0/beats/0 scene=mistake beat=0 voice=mika
+[voice] voicevox 135680 samples
+[voice] examples/episode-02.json /scenes/0/beats/1 scene=mistake beat=1 voice=ren
+[voice] voicevox 139776 samples
+[voice] examples/episode-02.json /scenes/0/beats/3 scene=mistake beat=3 voice=mika
+[voice] voicevox 152576 samples
+[voice] examples/episode-02.json /scenes/0/beats/4 scene=mistake beat=4 voice=ren
+[voice] voicevox 128000 samples
+[voice] examples/episode-02.json /scenes/0/beats/5 scene=mistake beat=5 voice=mika
+[voice] voicevox 194048 samples
+[voice] examples/episode-02.json /scenes/1/beats/0 scene=exchange beat=0 voice=mika
+[voice] voicevox 94720 samples
+[voice] examples/episode-02.json /scenes/1/beats/1 scene=exchange beat=1 voice=ren
+[voice] voicevox 202240 samples
+[voice] examples/episode-02.json /scenes/1/beats/3 scene=exchange beat=3 voice=mika
+[voice] voicevox 219648 samples
+[voice] examples/episode-02.json /scenes/1/beats/4 scene=exchange beat=4 voice=ren
+[voice] voicevox 120832 samples
+[voice] examples/episode-02.json /scenes/1/beats/6 scene=exchange beat=6 voice=mika
+[voice] voicevox 81920 samples
+[picture] 1064 frames
+[picture] 0%
+[picture] 10%
+[picture] 20%
+[picture] 30%
+[picture] 40%
+[picture] 50%
+[picture] 60%
+[picture] 70%
+[picture] 80%
+[picture] 90%
+[picture] 100%
+[mux] H.264 + AAC
+[done] E:\workspace5\07-autoAnimation\autoAnimation\deliverables\episode-02.mp4 (1064 frames); timeline E:\workspace5\07-autoAnimation\autoAnimation\deliverables\episode-02.timeline.json

@@ -1,0 +1,53 @@
+{
+  "failure": {
+    "command": [
+      "node",
+      ".build/src/cli/index.js",
+      "render",
+      "deliverables\\acceptance\\fixtures\\timeout-script.json",
+      "--assets",
+      "assets/manifest.json",
+      "--out",
+      "deliverables\\acceptance\\ac05-recovery.mp4",
+      "--voice-config",
+      "deliverables\\acceptance\\fixtures\\timeout-voices.json"
+    ],
+    "voicevoxUrl": "http://127.0.0.1:19403",
+    "exitCode": 3,
+    "stdout": "[validate] deliverables\\acceptance\\fixtures\\timeout-script.json: 1 scene(s), 2 dialogue(s)\n[voice] deliverables\\acceptance\\fixtures\\timeout-script.json /scenes/0/beats/0 scene=checkout beat=0 voice=mika\n",
+    "stderr": "[voice] /audio_query: timeout after 250ms; retrying once\n[diagnostics] E:\\workspace5\\07-autoAnimation\\autoAnimation\\deliverables\\acceptance\\.animation-work\\job-RPOmUm\n[voice] deliverables\\acceptance\\fixtures\\timeout-script.json /scenes/0/beats/0 scene=checkout beat=0 voice=mika: Error: VOICEVOX http://127.0.0.1:19403/audio_query, attempt 2: timeout after 250ms\n"
+  },
+  "engineRequests": [
+    "/speakers",
+    "/audio_query?speaker=2&text=%E3%81%84%E3%82%89%E3%81%A3%E3%81%97%E3%82%83%E3%81%84%E3%81%BE%E3%81%9B%E3%80%82",
+    "/audio_query?speaker=2&text=%E3%81%84%E3%82%89%E3%81%A3%E3%81%97%E3%82%83%E3%81%84%E3%81%BE%E3%81%9B%E3%80%82"
+  ],
+  "before": [
+    "4713e5d0a796be07193e6a459c72ef9b0a9683cc587a145ff08669dc58b7ef7f",
+    "c2c921cad125d768031ed6a9b5c5bf4933fcd27711675a6f56684b5526858666"
+  ],
+  "afterTimeout": [
+    "4713e5d0a796be07193e6a459c72ef9b0a9683cc587a145ff08669dc58b7ef7f",
+    "c2c921cad125d768031ed6a9b5c5bf4933fcd27711675a6f56684b5526858666"
+  ],
+  "recovery": {
+    "command": [
+      "node",
+      ".build/src/cli/index.js",
+      "render",
+      "deliverables\\acceptance\\fixtures\\timeout-script.json",
+      "--assets",
+      "assets/manifest.json",
+      "--out",
+      "deliverables\\acceptance\\ac05-recovery.mp4"
+    ],
+    "voicevoxUrl": "http://127.0.0.1:50021",
+    "exitCode": 0,
+    "stdout": "[validate] deliverables\\acceptance\\fixtures\\timeout-script.json: 1 scene(s), 2 dialogue(s)\n[voice] deliverables\\acceptance\\fixtures\\timeout-script.json /scenes/0/beats/0 scene=checkout beat=0 voice=mika\n[voice] cache hit 57856 samples\n[voice] deliverables\\acceptance\\fixtures\\timeout-script.json /scenes/0/beats/1 scene=checkout beat=1 voice=ren\n[voice] cache hit 220672 samples\n[picture] 232 frames\n[picture] 0%\n[picture] 10%\n[picture] 20%\n[picture] 30%\n[picture] 40%\n[picture] 50%\n[picture] 60%\n[picture] 70%\n[picture] 80%\n[picture] 90%\n[picture] 100%\n[mux] H.264 + AAC\n[done] E:\\workspace5\\07-autoAnimation\\autoAnimation\\deliverables\\acceptance\\ac05-recovery.mp4 (232 frames); timeline E:\\workspace5\\07-autoAnimation\\autoAnimation\\deliverables\\acceptance\\ac05-recovery.timeline.json\n",
+    "stderr": ""
+  },
+  "afterRecovery": [
+    "c1747ec1ffbdb6f9d83f55177b3ef1892ad8b0e8969ce472d4d85bac488df783",
+    "9099868edb88f892d07aa03e7d91baab74e6e9134fb05da46573c3a38a8bb811"
+  ]
+}

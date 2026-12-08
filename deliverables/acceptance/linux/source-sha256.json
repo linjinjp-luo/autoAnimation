@@ -1,0 +1,6 @@
+﻿{
+    "linux":  "~/ac13/source/examples/family-gift.json",
+    "sha256":  "161dd7e21ba0efd4a963f75bdac92fb3cf3d3b8b16be30834d29852597f0c7e3",
+    "matches":  true,
+    "windows":  "examples/family-gift.json"
+}

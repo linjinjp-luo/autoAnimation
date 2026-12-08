@@ -1,0 +1,56 @@
+{
+  "aiPhoto": {
+    "startFrame": 314,
+    "endFrameExclusive": 356,
+    "seconds": [
+      10.467,
+      11.867
+    ]
+  },
+  "voicePreviewMatchesRenderedWav": true,
+  "photoCloseup": {
+    "startFrame": 267,
+    "endFrameExclusive": 311,
+    "seconds": [
+      8.9,
+      10.367
+    ]
+  },
+  "handoff": {
+    "startFrame": 510,
+    "endFrameExclusive": 539,
+    "seconds": [
+      17.0,
+      17.967
+    ],
+    "transferFrame": 526,
+    "transferSeconds": 17.533,
+    "from": "li",
+    "to": "ono"
+  },
+  "tanakaReaction": {
+    "startFrame": 513,
+    "endFrameExclusive": 549,
+    "seconds": [
+      17.1,
+      18.3
+    ]
+  },
+  "handkerchiefCloseup": {
+    "startFrame": 561,
+    "endFrameExclusive": 593,
+    "seconds": [
+      18.7,
+      19.767
+    ]
+  },
+  "keyframes": [
+    271,
+    510,
+    526,
+    539,
+    565,
+    597
+  ],
+  "handoffShiftFrames": 32
+}

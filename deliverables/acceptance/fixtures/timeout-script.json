@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "title": "コンビニで袋をもらう",
+  "scenes": [
+    {
+      "id": "checkout",
+      "background": "convenience_store",
+      "cast": {
+        "left": "mika",
+        "right": "ren"
+      },
+      "beats": [
+        {
+          "type": "dialogue",
+          "speaker": "left",
+          "ja": "いらっしゃいませ。",
+          "zh": "欢迎光临。",
+          "emotion": "happy"
+        },
+        {
+          "type": "dialogue",
+          "speaker": "right",
+          "ja": "あ、三円ですか。じゃあ、一枚お願いします。",
+          "spokenJa": "あ、さんえんですか。じゃあ、いちまいお願いします。",
+          "zh": "啊，三日元吗？那请给我一个。",
+          "emotion": "surprised",
+          "shot": "reaction_closeup"
+        },
+        {
+          "type": "insert",
+          "prop": "shopping_bag",
+          "durationMs": 1900
+        }
+      ]
+    }
+  ]
+}

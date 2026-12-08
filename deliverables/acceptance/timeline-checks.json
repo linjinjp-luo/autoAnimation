@@ -1,0 +1,72 @@
+{
+  "ac03": {
+    "originalFirstLineFrames": 37,
+    "revisedFirstLineFrames": 160,
+    "originalSamples": 57856,
+    "revisedSamples": 254464,
+    "shiftFrames": 123
+  },
+  "ac08": {
+    "cast": [
+      "mika",
+      "ren"
+    ],
+    "episodes": 2
+  },
+  "ac09": [
+    "emotion mapping",
+    "explicit overrides emotion",
+    "legacy neutral"
+  ],
+  "ac10": {
+    "overrideVoiceKey": "kotaro",
+    "exactPreviewSha256": "9ffcffb8ab907918b64bb8ee811021ecfa74d2e2ff6fb0530b57b471e800ac25"
+  },
+  "ac12": [
+    {
+      "term": "写真",
+      "effect": "prop_closeup",
+      "trigger": "line_end",
+      "startFrame": 303,
+      "endFrame": 345,
+      "startSeconds": 10.1,
+      "endSeconds": 11.5
+    },
+    {
+      "term": "お土産",
+      "effect": "action_demo",
+      "trigger": "line_end",
+      "startFrame": 481,
+      "endFrame": 517,
+      "startSeconds": 16.033,
+      "endSeconds": 17.233
+    },
+    {
+      "term": "渡す",
+      "effect": "action_demo",
+      "trigger": "line_start",
+      "startFrame": 656,
+      "endFrame": 760,
+      "startSeconds": 21.867,
+      "endSeconds": 25.333
+    },
+    {
+      "term": "大きい",
+      "effect": "size_compare",
+      "trigger": "line_start",
+      "startFrame": 760,
+      "endFrame": 828,
+      "startSeconds": 25.333,
+      "endSeconds": 27.6
+    },
+    {
+      "term": "小さい",
+      "effect": "card",
+      "trigger": "line_end",
+      "startFrame": 946,
+      "endFrame": 973,
+      "startSeconds": 31.533,
+      "endSeconds": 32.433
+    }
+  ]
+}

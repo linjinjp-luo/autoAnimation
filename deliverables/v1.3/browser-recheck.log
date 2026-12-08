@@ -1,0 +1,30 @@
+日语动画工作台 http://127.0.0.1:4178
+[validate] E:\workspace5\07-autoAnimation\autoAnimation\out\workbench\151d7e37-9c60-41ea-973d-cd9f074e80f9\episode.json: 1 scene(s), 7 dialogue(s)
+[voice] E:\workspace5\07-autoAnimation\autoAnimation\out\workbench\151d7e37-9c60-41ea-973d-cd9f074e80f9\episode.json /scenes/0/beats/0 scene=会客室 beat=0 voice=mika
+[voice] cache hit 274944 samples
+[voice] E:\workspace5\07-autoAnimation\autoAnimation\out\workbench\151d7e37-9c60-41ea-973d-cd9f074e80f9\episode.json /scenes/0/beats/1 scene=会客室 beat=1 voice=ren
+[voice] cache hit 150528 samples
+[voice] E:\workspace5\07-autoAnimation\autoAnimation\out\workbench\151d7e37-9c60-41ea-973d-cd9f074e80f9\episode.json /scenes/0/beats/2 scene=会客室 beat=2 voice=mika
+[voice] cache hit 167424 samples
+[voice] E:\workspace5\07-autoAnimation\autoAnimation\out\workbench\151d7e37-9c60-41ea-973d-cd9f074e80f9\episode.json /scenes/0/beats/3 scene=会客室 beat=3 voice=ren
+[voice] voicevox 234496 samples
+[voice] E:\workspace5\07-autoAnimation\autoAnimation\out\workbench\151d7e37-9c60-41ea-973d-cd9f074e80f9\episode.json /scenes/0/beats/4 scene=会客室 beat=4 voice=ren
+[voice] cache hit 117760 samples
+[voice] E:\workspace5\07-autoAnimation\autoAnimation\out\workbench\151d7e37-9c60-41ea-973d-cd9f074e80f9\episode.json /scenes/0/beats/5 scene=会客室 beat=5 voice=ren
+[voice] cache hit 76800 samples
+[voice] E:\workspace5\07-autoAnimation\autoAnimation\out\workbench\151d7e37-9c60-41ea-973d-cd9f074e80f9\episode.json /scenes/0/beats/6 scene=会客室 beat=6 voice=mika
+[voice] cache hit 280576 samples
+[picture] 817 frames
+[picture] 0%
+[picture] 10%
+[picture] 20%
+[picture] 30%
+[picture] 40%
+[picture] 50%
+[picture] 60%
+[picture] 70%
+[picture] 80%
+[picture] 90%
+[picture] 100%
+[mux] H.264 + AAC
+[done] E:\workspace5\07-autoAnimation\autoAnimation\out\workbench\151d7e37-9c60-41ea-973d-cd9f074e80f9\episode.mp4 (817 frames); timeline E:\workspace5\07-autoAnimation\autoAnimation\out\workbench\151d7e37-9c60-41ea-973d-cd9f074e80f9\episode.timeline.json

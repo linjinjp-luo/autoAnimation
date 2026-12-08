@@ -1,0 +1,18 @@
+{
+  "stem": "deliverables\\episode-02",
+  "frames": 1064,
+  "seconds": 35.46666666666667,
+  "samples": 1702400,
+  "voices": {
+    "mika": 6,
+    "ren": 4
+  },
+  "meanDbfsPerChannel": [
+    -20.5,
+    -20.5
+  ],
+  "peakDbfs": -1.44,
+  "minDialogueCorrelation": 0.9866293247067073,
+  "minTailCorrelation": 0.9996623861669004,
+  "teaching": []
+}

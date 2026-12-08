@@ -1,0 +1,67 @@
+{
+  "adult:feminine": {
+    "command": [
+      "node",
+      ".build/src/cli/index.js",
+      "voices",
+      "--age-group",
+      "adult",
+      "--voice-presentation",
+      "feminine"
+    ],
+    "exitCode": 0,
+    "stdout": "mika\t四国めたん・ノーマル\tvoicevox\t2\t0.9\tadult\tfeminine"
+  },
+  "adult:masculine": {
+    "command": [
+      "node",
+      ".build/src/cli/index.js",
+      "voices",
+      "--age-group",
+      "adult",
+      "--voice-presentation",
+      "masculine"
+    ],
+    "exitCode": 0,
+    "stdout": "ren\t玄野武宏・ノーマル\tvoicevox\t11\t0.9\tadult\tmasculine"
+  },
+  "childlike:masculine": {
+    "command": [
+      "node",
+      ".build/src/cli/index.js",
+      "voices",
+      "--age-group",
+      "childlike",
+      "--voice-presentation",
+      "masculine"
+    ],
+    "exitCode": 0,
+    "stdout": "kotaro\t白上虎太郎・ふつう\tvoicevox\t12\t0.9\tchildlike\tmasculine"
+  },
+  "childlike:feminine": {
+    "command": [
+      "node",
+      ".build/src/cli/index.js",
+      "voices",
+      "--age-group",
+      "childlike",
+      "--voice-presentation",
+      "feminine"
+    ],
+    "exitCode": 0,
+    "stdout": "sayo\t小夜/SAYO・ノーマル\tvoicevox\t46\t0.9\tchildlike\tfeminine"
+  },
+  "childlike:neutral": {
+    "command": [
+      "node",
+      ".build/src/cli/index.js",
+      "voices",
+      "--age-group",
+      "childlike",
+      "--voice-presentation",
+      "neutral"
+    ],
+    "exitCode": 0,
+    "stdout": "No voice presets match these filters."
+  }
+}

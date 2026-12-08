@@ -20,8 +20,6 @@
             "level": 40,
             "color_range": "tv",
             "color_space": "bt709",
-            "color_transfer": "bt709",
-            "color_primaries": "bt709",
             "chroma_location": "center",
             "field_order": "progressive",
             "is_avc": "true",
@@ -34,7 +32,7 @@
             "start_time": "0.000000",
             "duration_ts": 3312000,
             "duration": "36.800000",
-            "bit_rate": "219666",
+            "bit_rate": "219583",
             "bits_per_raw_sample": "8",
             "nb_frames": "1104",
             "extradata_size": 51,
@@ -61,8 +59,14 @@
             },
             "tags": {
                 "language": "und",
-                "handler_name": "VideoHandler"
-            }
+                "handler_name": "VideoHandler",
+                "encoder": "Lavc61.19.100 libx264"
+            },
+            "side_data_list": [
+                {
+                    "side_data_type": "ICC Profile"
+                }
+            ]
         },
         {
             "index": 1,
@@ -126,8 +130,8 @@
         "format_long_name": "QuickTime / MOV",
         "start_time": "0.000000",
         "duration": "36.800000",
-        "size": "1838077",
-        "bit_rate": "399581",
+        "size": "1838144",
+        "bit_rate": "399596",
         "probe_score": 100,
         "tags": {
             "major_brand": "isom",

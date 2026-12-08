@@ -1,0 +1,15 @@
+{
+  "ai-draft": "/api/jobs/272e8326-d697-454f-af9d-4ab5530050bd/video",
+  "three-actors": "/api/jobs/b79597a8-a668-40c2-8e77-0ee4d9da8a8e/video",
+  "ai": {
+    "provider": "local contract fixture",
+    "requests": 3,
+    "inputLines": 7
+  },
+  "voice": "real VOICEVOX",
+  "longer-dialogue": "/api/jobs/151d7e37-9c60-41ea-973d-cd9f074e80f9/video",
+  "shiftFrames": 32,
+  "exportReimport": true,
+  "failedRenderKeptPreviousVideo": true,
+  "threeAiSpeakersInOneScene": true
+}

@@ -1,0 +1,18 @@
+{
+  "stem": "deliverables\\acceptance\\episode-01-revised",
+  "frames": 1227,
+  "seconds": 40.9,
+  "samples": 1963200,
+  "voices": {
+    "mika": 6,
+    "ren": 5
+  },
+  "meanDbfsPerChannel": [
+    -20.91,
+    -20.91
+  ],
+  "peakDbfs": -1.18,
+  "minDialogueCorrelation": 0.9933916665694305,
+  "minTailCorrelation": 0.9994839679604078,
+  "teaching": []
+}

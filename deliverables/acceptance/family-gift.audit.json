@@ -1,0 +1,60 @@
+{
+  "stem": "deliverables\\family-gift",
+  "frames": 1083,
+  "seconds": 36.1,
+  "samples": 1732800,
+  "voices": {
+    "mika": 5,
+    "ren": 2,
+    "kotaro": 2
+  },
+  "meanDbfsPerChannel": [
+    -19.77,
+    -19.77
+  ],
+  "peakDbfs": -1.49,
+  "minDialogueCorrelation": 0.9909653728084404,
+  "minTailCorrelation": 0.9990540314171447,
+  "teaching": [
+    [
+      "visit",
+      "\u5199\u771f",
+      "prop_closeup",
+      "line_end",
+      303,
+      345
+    ],
+    [
+      "visit",
+      "\u304a\u571f\u7523",
+      "action_demo",
+      "line_end",
+      481,
+      517
+    ],
+    [
+      "practice",
+      "\u6e21\u3059",
+      "action_demo",
+      "line_start",
+      656,
+      760
+    ],
+    [
+      "practice",
+      "\u5927\u304d\u3044",
+      "size_compare",
+      "line_start",
+      760,
+      828
+    ],
+    [
+      "practice",
+      "\u5c0f\u3055\u3044",
+      "card",
+      "line_end",
+      946,
+      973
+    ]
+  ]
+}

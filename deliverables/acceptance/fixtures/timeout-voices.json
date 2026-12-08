@@ -1,0 +1,14 @@
+{
+  "cacheVersion": "acceptance-timeout",
+  "timeoutMs": 250,
+  "voices": {
+    "mika": {
+      "speaker": 2,
+      "speed": 0.9
+    },
+    "ren": {
+      "speaker": 11,
+      "speed": 0.9
+    }
+  }
+}

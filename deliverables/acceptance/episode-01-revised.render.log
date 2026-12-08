@@ -1,0 +1,37 @@
+[validate] deliverables/acceptance/episode-01-revised.json: 2 scene(s), 11 dialogue(s)
+[voice] deliverables/acceptance/episode-01-revised.json /scenes/0/beats/0 scene=checkout beat=0 voice=mika
+[voice] cache hit 254464 samples
+[voice] deliverables/acceptance/episode-01-revised.json /scenes/0/beats/2 scene=checkout beat=2 voice=ren
+[voice] cache hit 110080 samples
+[voice] deliverables/acceptance/episode-01-revised.json /scenes/0/beats/3 scene=checkout beat=3 voice=mika
+[voice] cache hit 143360 samples
+[voice] deliverables/acceptance/episode-01-revised.json /scenes/0/beats/4 scene=checkout beat=4 voice=ren
+[voice] cache hit 102912 samples
+[voice] deliverables/acceptance/episode-01-revised.json /scenes/0/beats/5 scene=checkout beat=5 voice=mika
+[voice] cache hit 173568 samples
+[voice] deliverables/acceptance/episode-01-revised.json /scenes/0/beats/6 scene=checkout beat=6 voice=ren
+[voice] cache hit 220672 samples
+[voice] deliverables/acceptance/episode-01-revised.json /scenes/1/beats/0 scene=payment beat=0 voice=mika
+[voice] cache hit 193024 samples
+[voice] deliverables/acceptance/episode-01-revised.json /scenes/1/beats/1 scene=payment beat=1 voice=ren
+[voice] cache hit 157696 samples
+[voice] deliverables/acceptance/episode-01-revised.json /scenes/1/beats/2 scene=payment beat=2 voice=mika
+[voice] cache hit 136704 samples
+[voice] deliverables/acceptance/episode-01-revised.json /scenes/1/beats/4 scene=payment beat=4 voice=ren
+[voice] cache hit 83968 samples
+[voice] deliverables/acceptance/episode-01-revised.json /scenes/1/beats/5 scene=payment beat=5 voice=mika
+[voice] cache hit 156160 samples
+[picture] 1227 frames
+[picture] 0%
+[picture] 10%
+[picture] 20%
+[picture] 30%
+[picture] 40%
+[picture] 50%
+[picture] 60%
+[picture] 70%
+[picture] 80%
+[picture] 90%
+[picture] 100%
+[mux] H.264 + AAC
+[done] E:\workspace5\07-autoAnimation\autoAnimation\deliverables\acceptance\episode-01-revised.mp4 (1227 frames); timeline E:\workspace5\07-autoAnimation\autoAnimation\deliverables\acceptance\episode-01-revised.timeline.json

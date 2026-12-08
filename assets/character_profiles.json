@@ -12,6 +12,18 @@
       "appearance": "蓝黑色短发，灰蓝外套，双肩包背带",
       "traits": ["随和", "有礼貌"],
       "speech": {"register": "polite", "habits": ["常用はい和そうですか承接", "不懂时会礼貌确认"], "examplesJa": ["はい、一枚お願いします。", "そうですか。ありがとうございます。"]}
+    },
+    "aoi": {
+      "displayName": "葵（あおい）",
+      "appearance": "红棕色丸子头，暖橘色上衣，米色领口",
+      "traits": ["开朗", "好奇"],
+      "speech": {"register": "mixed", "habits": ["常用短句确认", "会主动提出建议"], "examplesJa": ["これ、見てもいいですか？", "一緒に行きましょう。"]}
+    },
+    "haru": {
+      "displayName": "陽（はる）",
+      "appearance": "蓝黑色短发，圆框眼镜，青蓝色外套",
+      "traits": ["稳重", "爱观察"],
+      "speech": {"register": "polite", "habits": ["先听完再回答", "会补充简单的理由"], "examplesJa": ["はい、よく分かりました。", "こちらのほうが便利です。"]}
     }
   }
 }

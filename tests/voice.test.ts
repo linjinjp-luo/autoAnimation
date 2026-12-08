@@ -15,6 +15,7 @@ test('VOICEVOX retry, cache identity, corruption recovery, invalid input and CLI
   const dir = await mkdtemp(join(tmpdir(), 'animation-voice-'));
   const cache = join(dir, 'cache');
   const config = join(dir, 'voices.json');
+  const timeoutConfig = join(dir, 'timeout-voices.json');
   const output = join(dir, 'old.mp4');
   const clip = join(dir, 'clip.wav');
   const pcm = Buffer.alloc(3218);
@@ -60,8 +61,9 @@ test('VOICEVOX retry, cache identity, corruption recovery, invalid input and CLI
     const address = server.address();
     assert.ok(address && typeof address !== 'string');
     const url = `http://127.0.0.1:${address.port}`;
-    await writeFile(config, JSON.stringify({cacheVersion: 'test-v1', timeoutMs: 200,
-      voices: {mika: {speaker: 2, speed: .91}, ren: {speaker: 11, speed: 1}}}));
+    const settings = {cacheVersion: 'test-v1', voices: {mika: {speaker: 2, speed: .91}, ren: {speaker: 11, speed: 1}}};
+    await writeFile(config, JSON.stringify(settings));
+    await writeFile(timeoutConfig, JSON.stringify({...settings, timeoutMs: 1000}));
     const env = {...process.env, VOICEVOX_URL: url, ANIMATION_CACHE_DIR: cache};
     const old = process.env.VOICEVOX_URL;
     process.env.VOICEVOX_URL = url;
@@ -116,7 +118,7 @@ test('VOICEVOX retry, cache identity, corruption recovery, invalid input and CLI
       });
       assert.equal(queryCalls, before);
       available = [2, 11];
-      await assert.rejects(exec(process.execPath, args, {env}), (error: unknown) => {
+      await assert.rejects(exec(process.execPath, args.with(-1, timeoutConfig), {env}), (error: unknown) => {
         const failure = error as {code: number; stderr: string};
         assert.equal(failure.code, 3);
         assert.match(failure.stderr, /\[voice\].*\/scenes\/0\/beats\/0.*scene=checkout.*attempt 2: timeout/);

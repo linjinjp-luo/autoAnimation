@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "title": "写真とハンカチ",
+  "scenes": [
+    {
+      "id": "visit",
+      "background": "reception_room",
+      "locationTag": "indoors",
+      "cast": {"left": "mika", "right": "ren"},
+      "beats": [
+        {
+          "type": "dialogue",
+          "speaker": "left",
+          "ja": "家族の写真です。",
+          "zh": "这是我家人的照片。",
+          "teaching": {
+            "term": "写真", "reading": "しゃしん", "zh": "照片", "pos": "noun",
+            "trigger": "line_end", "durationMs": 1400,
+            "effect": "prop_closeup", "prop": "family_photo"
+          }
+        },
+        {
+          "type": "dialogue",
+          "speaker": "right",
+          "ja": "ハンカチを渡します。",
+          "zh": "我把手帕递给你。",
+          "teaching": {
+            "term": "渡す", "reading": "わたす", "zh": "递给", "pos": "verb",
+            "trigger": "line_start", "durationMs": 1200,
+            "effect": "action_demo", "prop": "embroidered_handkerchief"
+          }
+        },
+        {
+          "type": "dialogue",
+          "speaker": "left",
+          "ja": "大きいハンカチですね。",
+          "zh": "好大一块手帕啊。",
+          "teaching": {
+            "term": "大きい", "reading": "おおきい", "zh": "大的", "pos": "adjective",
+            "trigger": "line_start", "durationMs": 1500,
+            "effect": "size_compare", "prop": "embroidered_handkerchief"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+2026-12-08T03:09:59,092101728+00:00
+rendered_jpegs=6
+total 600
+-rw-rw-r-- 1 tester tester 100316 2026-12-08 03:04 element-0000.jpeg
+-rw-rw-r-- 1 tester tester 100316 2026-12-08 03:05 element-0001.jpeg
+-rw-rw-r-- 1 tester tester 100316 2026-12-08 03:05 element-0002.jpeg
+-rw-rw-r-- 1 tester tester 100316 2026-12-08 03:04 element-0003.jpeg
+-rw-rw-r-- 1 tester tester 100436 2026-12-08 03:06 element-0004.jpeg
+-rw-rw-r-- 1 tester tester 100316 2026-12-08 03:06 element-0007.jpeg
+   4916    4786       10:18 sh              sh -c node .build/src/cli/index.js render examples/family-gift.json --assets assets/manifest.json --out ../outputs/family-gift.mp4
+   4917    4916       10:17 node            node .build/src/cli/index.js render examples/family-gift.json --assets assets/manifest.json --out ../outputs/family-gift.mp4

@@ -40,9 +40,39 @@ const scene = z.object({
   ])).min(1),
 }).strict();
 
-export const scriptSchema = z.object({
+const castMember = z.object({id: text, displayName: text, assetId: text,
+  position: z.enum(['left', 'center', 'right']), voiceKey: text.optional()}).strict();
+const progress = z.number().min(0).max(1);
+const instant = progress.lt(1);
+const actorAction = z.object({actor: text, start: progress, end: progress,
+  action: z.enum(['idle', 'nod', 'shake_head', 'show_prop', 'reach', 'receive']).optional(),
+  expression: z.enum(expressions).optional(), prop: text.optional()}).strict();
+const propAction = z.discriminatedUnion('type', [
+  z.object({type: z.literal('hold'), prop: text, actor: text, at: instant}).strict(),
+  z.object({type: z.literal('handoff'), prop: text, from: text, to: text, at: instant}).strict(),
+  z.object({type: z.literal('stow'), prop: text, at: instant}).strict(),
+]);
+const cameraCue = z.discriminatedUnion('type', [
+  z.object({type: z.literal('group'), at: instant}).strict(),
+  z.object({type: z.literal('closeup'), actor: text, at: instant}).strict(),
+  z.object({type: z.literal('prop_closeup'), prop: text, at: instant}).strict(),
+]);
+const modernDialogue = dialogue.extend({speaker: text, addressees: z.array(text).max(2).optional(),
+  performance: z.object({actors: z.array(actorAction).max(24).optional(), props: z.array(propAction).max(24).optional(),
+    camera: z.array(cameraCue).max(24).optional()}).strict().optional()});
+const modernScene = scene.omit({cast: true, voiceOverrides: true, beats: true}).extend({
+  cast: z.array(castMember).min(1).max(3), autoMotion: z.enum(['on', 'off']).optional(),
+  props: z.array(z.object({id: text, assetId: text, initialHolder: text.optional()}).strict()).optional(),
+  beats: z.array(z.discriminatedUnion('type', [modernDialogue,
+    z.object({type: z.literal('pause'), durationMs: duration}).strict(),
+    z.object({type: z.literal('insert'), prop: text, durationMs: duration}).strict(),
+  ])).min(1),
+});
+const legacyScript = z.object({
   schemaVersion: z.literal(1), title: text, scenes: z.array(scene).min(1),
-}).strict().superRefine(({scenes}, context) => {
+}).strict();
+const modernScript = z.object({schemaVersion: z.literal(2), title: text, scenes: z.array(modernScene).min(1)}).strict();
+export const scriptSchema = z.discriminatedUnion('schemaVersion', [legacyScript, modernScript]).superRefine(({scenes}, context) => {
   const seen = new Set<string>();
   scenes.forEach(({id}, index) => {
     if (seen.has(id)) context.addIssue({code: 'custom', path: ['scenes', index, 'id'], message: 'Duplicate scene ID'});
@@ -51,11 +81,26 @@ export const scriptSchema = z.object({
 });
 
 export type Script = z.infer<typeof scriptSchema>;
-export type Dialogue = z.infer<typeof dialogue>;
+export type Dialogue = z.infer<typeof modernDialogue>;
+export type CastMember = z.infer<typeof castMember>;
+export type ModernScene = z.infer<typeof modernScene>;
+export type Scene = ModernScene | z.infer<typeof scene>;
+export type ActorAction = z.infer<typeof actorAction>;
+export type CameraCue = z.infer<typeof cameraCue>;
+export type PropAction = z.infer<typeof propAction>;
 export type Teaching = z.infer<typeof teaching>;
 export type Expression = typeof expressions[number];
 export type Mouth = typeof mouths[number];
 export type Side = typeof sides[number];
+
+export function isModern(scene: Scene): scene is ModernScene {
+  return Array.isArray(scene.cast);
+}
+
+export function sceneCast(scene: Scene): CastMember[] {
+  if (isModern(scene)) return scene.cast;
+  return sides.map(id => ({id, displayName: id, assetId: scene.cast[id], position: id, voiceKey: scene.voiceOverrides?.[id]}));
+}
 
 const emotionExpressions: Record<typeof emotions[number], Expression> = {
   neutral: 'neutral', happy: 'smile', surprised: 'surprised', nervous: 'neutral',
@@ -75,6 +120,14 @@ export class Invalid extends Error {
   }
 }
 
+export function parseJson<T>(raw: unknown, file: string, schema: z.ZodType<T, z.ZodTypeDef, unknown>): T {
+  const result = schema.safeParse(raw);
+  if (result.success) return result.data;
+  const issue = result.error.issues[0];
+  const path = issue.code === 'unrecognized_keys' ? [...issue.path, issue.keys[0]] : issue.path;
+  throw new Invalid(file, path, issue.message);
+}
+
 export async function loadJson<T>(file: string, schema: z.ZodType<T, z.ZodTypeDef, unknown>): Promise<T> {
   let raw: unknown;
   try {
@@ -83,9 +136,5 @@ export async function loadJson<T>(file: string, schema: z.ZodType<T, z.ZodTypeDe
   } catch (error) {
     throw new Invalid(file, [], String(error));
   }
-  const result = schema.safeParse(raw);
-  if (result.success) return result.data;
-  const issue = result.error.issues[0];
-  const path = issue.code === 'unrecognized_keys' ? [...issue.path, issue.keys[0]] : issue.path;
-  throw new Invalid(file, path, issue.message);
+  return parseJson(raw, file, schema);
 }

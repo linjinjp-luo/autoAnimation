@@ -170,3 +170,38 @@ test('V1.2 reports mismatched location, unsupported framing, unknown preset, pro
     await rm(dir, {recursive: true, force: true});
   }
 });
+
+test('a single PNG can be cast alongside a default character using the same script fields', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'animation-portrait-'));
+  try {
+    const assetFile = join(dir, 'manifest.json');
+    const file = join(dir, 'script.json');
+    const actor = manifest.characters.aoi;
+    assert.ok('body' in actor);
+    const paths = [actor.body, ...Object.values(actor.expressions).filter((path): path is string => path !== undefined),
+      ...Object.values(actor.mouths), ...(actor.blink ? [actor.blink] : []), 'reception.png'];
+    await Promise.all(paths.map(name => copyFile(`assets/${name}`, join(dir, name))));
+    await copyFile('assets/family-photo.png', join(dir, '我的 图片.png'));
+    const catalogue = {
+      characters: {custom: {voiceKey: 'ren', image: '我的 图片.png'}, aoi: actor},
+      backgrounds: {reception_room: {base: 'reception.png'}}, props: {},
+    };
+    const sample = {
+      schemaVersion: 1, title: 'Portrait', scenes: [{
+        id: 'portrait', background: 'reception_room', cast: {left: 'custom', right: 'aoi'},
+        beats: [{type: 'dialogue', speaker: 'left', ja: 'こんにちは。', zh: '你好。', expression: 'smile',
+          action: 'nod', shot: 'reaction_closeup'}],
+      }],
+    };
+    await writeFile(file, JSON.stringify(sample));
+    await writeFile(assetFile, JSON.stringify(catalogue));
+    const prepared = await prepareEpisode(file, assetFile);
+    assert.equal(prepared.voiceKeys.get('0:0'), 'ren');
+    assert.ok(prepared.assets.sources.has('我的 图片.png'));
+    catalogue.characters.custom.image = '../outside.png';
+    await writeFile(assetFile, JSON.stringify(catalogue));
+    await assert.rejects(prepareEpisode(file, assetFile), /\/characters\/custom\/image.*Path leaves asset root/);
+  } finally {
+    await rm(dir, {recursive: true, force: true});
+  }
+});

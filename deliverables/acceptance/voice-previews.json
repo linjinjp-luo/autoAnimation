@@ -1,0 +1,62 @@
+{
+  "mika": {
+    "provider": "voicevox",
+    "speaker": 2,
+    "speed": 0.9,
+    "ageGroup": "adult",
+    "voicePresentation": "feminine",
+    "label": "四国めたん・ノーマル",
+    "credit": "VOICEVOX:四国めたん",
+    "seconds": 3.264,
+    "channels": 1,
+    "sampleRate": 48000,
+    "rmsDbfs": -24.94,
+    "transcript": "こんにちは、写真を1枚お見せします。",
+    "sha256": "c3ce9b970ba3c21aaba7c91e55a770b05fd852465dc7afab8cc1af9796e9c979"
+  },
+  "ren": {
+    "provider": "voicevox",
+    "speaker": 11,
+    "speed": 0.9,
+    "ageGroup": "adult",
+    "voicePresentation": "masculine",
+    "label": "玄野武宏・ノーマル",
+    "credit": "VOICEVOX:玄野武宏(CV:ガロ)",
+    "seconds": 2.965333333333333,
+    "channels": 1,
+    "sampleRate": 48000,
+    "rmsDbfs": -23.57,
+    "transcript": "こんにちは、写真を1枚お見せします",
+    "sha256": "7f375e38b8948ff4ef7675657f12920da30159168c7aec40c1f60ce746f91813"
+  },
+  "kotaro": {
+    "provider": "voicevox",
+    "speaker": 12,
+    "speed": 0.9,
+    "ageGroup": "childlike",
+    "voicePresentation": "masculine",
+    "label": "白上虎太郎・ふつう",
+    "credit": "VOICEVOX:白上虎太郎(CV:可愛ユウ)",
+    "seconds": 3.3706666666666667,
+    "channels": 1,
+    "sampleRate": 48000,
+    "rmsDbfs": -23.76,
+    "transcript": "こんにちは、写真を1枚お見せします。",
+    "sha256": "4854f3a2ac55806b990fe92ef4af34241080bf96fd9d8ea5119ff3de809cce4d"
+  },
+  "sayo": {
+    "provider": "voicevox",
+    "speaker": 46,
+    "speed": 0.9,
+    "ageGroup": "childlike",
+    "voicePresentation": "feminine",
+    "label": "小夜/SAYO・ノーマル",
+    "credit": "VOICEVOX:小夜/SAYO",
+    "seconds": 3.541333333333333,
+    "channels": 1,
+    "sampleRate": 48000,
+    "rmsDbfs": -26.37,
+    "transcript": "こんにちは、写真を1枚お見せします。",
+    "sha256": "eab07cfd01eb808b2bec3faca280bc26442dc5de3f1527881386882a05311b57"
+  }
+}

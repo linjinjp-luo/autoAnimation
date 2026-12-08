@@ -2,23 +2,29 @@ import {lstat, realpath, stat, readFile} from 'node:fs/promises';
 import {dirname, isAbsolute, relative, resolve, sep} from 'node:path';
 import {loadImage} from '@napi-rs/canvas';
 import {z} from 'zod';
-import {expressions, Invalid, loadJson, mouths, resolveExpression, shots, sides, text, type Script} from '../script/schema.js';
+import {expressions, Invalid, isModern, loadJson, mouths, resolveExpression, sceneCast, shots, text, type Script} from '../script/schema.js';
+import {checkPerformance} from '../script/performance.js';
 
 const image = text.refine(value => /\.png$/i.test(value), 'Expected PNG path');
 const size = z.number().int().positive().max(4096);
-const character = z.object({
+const layeredCharacter = z.object({
   voiceKey: text, width: size, height: size, body: image,
   headPivot: z.object({x: z.number().nonnegative(), y: z.number().nonnegative()}).strict(),
   expressions: z.object({neutral: image, smile: image.optional(), surprised: image.optional()}).strict(),
   mouths: z.object({closed: image, small: image, open: image}).strict(),
+  blink: image.optional(),
+  gesture: z.object({sleeve: z.string().regex(/^#[\da-f]{6}$/i), skin: z.string().regex(/^#[\da-f]{6}$/i)}).strict().optional(),
 }).strict().refine(c => c.headPivot.x <= c.width && c.headPivot.y <= c.height, {
   path: ['headPivot'], message: 'Pivot must lie inside the character canvas',
 });
+const portraitCharacter = z.object({voiceKey: text, image}).strict();
+const character = z.union([layeredCharacter, portraitCharacter]);
 const manifestSchema = z.object({
   characters: z.record(character),
   backgrounds: z.record(z.object({
     base: image, foreground: image.optional(), locationTags: z.array(text).min(1).optional(),
     supportedShots: z.array(z.enum(shots)).min(1).optional(),
+    maxCast: z.number().int().min(1).max(3).optional(),
   }).strict()),
   props: z.record(z.object({image}).strict()),
 }).strict();
@@ -74,12 +80,17 @@ export async function loadAssets(file: string) {
   }
   for (const [id, value] of Object.entries(manifest.characters)) {
     const path = ['characters', id];
+    if ('image' in value) {
+      await checkImage(value.image, [...path, 'image']);
+      continue;
+    }
     await checkImage(value.body, [...path, 'body'], value.width, value.height);
     for (const key of expressions) {
       const layer = value.expressions[key];
       if (layer) await checkImage(layer, [...path, 'expressions', key], value.width, value.height);
     }
     for (const key of mouths) await checkImage(value.mouths[key], [...path, 'mouths', key], value.width, value.height);
+    if (value.blink) await checkImage(value.blink, [...path, 'blink'], value.width, value.height);
   }
   for (const [id, value] of Object.entries(manifest.backgrounds)) {
     const base = await checkImage(value.base, ['backgrounds', id, 'base']);
@@ -98,13 +109,13 @@ export async function loadAssets(file: string) {
     if (error.code === 'ENOENT') return false;
     throw new Invalid(profileFile, [], String(error));
   });
-  if (present) {
-    const profiles = await loadJson(profileFile, profilesSchema);
+  const profiles = present ? await loadJson(profileFile, profilesSchema) : undefined;
+  if (profiles) {
     for (const id of Object.keys(profiles.characters)) {
       if (!lookup(manifest.characters, id)) throw new Invalid(profileFile, ['characters', id], 'Unknown character ID');
     }
   }
-  return {manifest, sources};
+  return {manifest, sources, profiles: profiles?.characters};
 }
 
 export function checkReferences(script: Script, manifest: Manifest, file: string) {
@@ -115,27 +126,38 @@ export function checkReferences(script: Script, manifest: Manifest, file: string
     if (scene.locationTag !== undefined && !background.locationTags?.includes(scene.locationTag)) {
       throw new Invalid(file, [...path, 'locationTag'], `Location ${scene.locationTag} is not declared by ${scene.background}`);
     }
-    for (const side of sides) {
-      if (!lookup(manifest.characters, scene.cast[side])) throw new Invalid(file, [...path, 'cast', side], `Unknown character ${scene.cast[side]}`);
-    }
+    const modern = isModern(scene);
+    const cast = sceneCast(scene);
+    const actors = new Map(cast.map(member => [member.id, member]));
+    if (modern && cast.length > (background.maxCast ?? 2)) throw new Invalid(file, [...path, 'cast'], `Background ${scene.background} supports at most ${background.maxCast ?? 2} actors`);
+    cast.forEach((member, index) => {
+      if (!lookup(manifest.characters, member.assetId)) throw new Invalid(file,
+        [...path, 'cast', ...(modern ? [index, 'assetId'] : [member.id])], `Unknown character ${member.assetId}`);
+    });
     let previousShot: typeof shots[number] = 'counter_two_shot';
     scene.beats.forEach((beat, index) => {
       const beatPath = [...path, 'beats', index];
       if (beat.type === 'dialogue') previousShot = beat.shot;
-      const shot = beat.type === 'insert' ? 'prop_closeup' : previousShot;
+      const shot = beat.type === 'insert' ? 'prop_closeup' : modern && beat.type === 'pause' ? 'counter_two_shot' : previousShot;
       if (background.supportedShots && !background.supportedShots.includes(shot)) {
         throw new Invalid(file, beat.type === 'dialogue' ? [...beatPath, 'shot'] : beatPath, `Background ${scene.background} does not support ${shot}`);
       }
       if (beat.type === 'insert' && !lookup(manifest.props, beat.prop)) {
         throw new Invalid(file, [...beatPath, 'prop'], `Unknown prop ${beat.prop}`);
       }
-      if (beat.type === 'dialogue' && !manifest.characters[scene.cast[beat.speaker]].expressions[resolveExpression(beat)]) {
-        const key = beat.expression || !beat.emotion ? 'expression' : 'emotion';
-        throw new Invalid(file, [...beatPath, key], `Character lacks expression ${resolveExpression(beat)}`);
+      if (beat.type === 'dialogue') {
+        const member = actors.get(beat.speaker);
+        if (!member) throw new Invalid(file, [...beatPath, 'speaker'], `Unknown actor ${beat.speaker}`);
+        const character = manifest.characters[member.assetId];
+        if ('expressions' in character && !character.expressions[resolveExpression(beat)]) {
+          const key = beat.expression || !beat.emotion ? 'expression' : 'emotion';
+          throw new Invalid(file, [...beatPath, key], `Character lacks expression ${resolveExpression(beat)}`);
+        }
       }
       if (beat.type === 'dialogue' && beat.teaching?.prop && !lookup(manifest.props, beat.teaching.prop)) {
         throw new Invalid(file, [...beatPath, 'teaching', 'prop'], `Unknown prop ${beat.teaching.prop}`);
       }
     });
+    if (modern) checkPerformance(scene, manifest, file, path);
   });
 }

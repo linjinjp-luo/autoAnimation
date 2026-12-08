@@ -1,10 +1,12 @@
 import {parseArgs} from 'node:util';
+import {loadAssets, lookup} from '../assets/index.js';
 import {prepareEpisode} from '../export/prepare.js';
 import {Invalid} from '../script/schema.js';
 import {ageGroups, loadVoiceCatalog, previewVoice, voicePresentations} from '../voice/index.js';
 
 const usage = 'npm run cli -- validate <script.json> --assets <manifest.json> [--voice-config <file>]\n' +
   'npm run cli -- render <script.json> --assets <manifest.json> --out <video.mp4> [--voice fixture|voicevox] [--voice-config <file>]\n' +
+  'npm run cli -- characters [--assets <manifest.json>]\n' +
   'npm run cli -- voices [--age-group adult|childlike] [--voice-presentation masculine|feminine|neutral] [--voice-config <file>]\n' +
   'npm run cli -- preview-voice --voice <voiceKey> --text <Japanese> --out <audio.wav> [--voice-config <file>]';
 
@@ -28,6 +30,16 @@ async function main() {
     if (positionals.length !== positions || Object.keys(values).some(key => key !== 'voice-config' && !allowed.includes(key))) {
       throw new Invalid('arguments', [], usage);
     }
+  }
+  if (command === 'characters') {
+    checkFlags(1, ['assets']);
+    if (config !== undefined) throw new Invalid('arguments', ['voice-config'], 'Use --assets to select a character catalogue');
+    const {manifest, profiles} = await loadAssets(values.assets ?? 'assets/manifest.json');
+    for (const [id, character] of Object.entries(manifest.characters)) {
+      const profile = profiles && lookup(profiles, id);
+      console.log([id, profile?.displayName ?? id, 'image' in character ? 'image' : 'layered', character.voiceKey].join('\t'));
+    }
+    return;
   }
   if (command === 'voices') {
     checkFlags(1, ['age-group', 'voice-presentation']);

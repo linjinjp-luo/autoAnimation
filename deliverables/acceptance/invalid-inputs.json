@@ -1,0 +1,135 @@
+[
+  {
+    "case": "role",
+    "pointer": "/scenes/0/cast/left",
+    "engineRequests": 0,
+    "command": [
+      "node",
+      ".build/src/cli/index.js",
+      "render",
+      "deliverables\\acceptance\\fixtures\\role.json",
+      "--assets",
+      "assets/manifest.json",
+      "--out",
+      "deliverables\\acceptance\\fixtures\\role.mp4"
+    ],
+    "voicevoxUrl": "http://127.0.0.1:19403",
+    "exitCode": 2,
+    "stdout": "",
+    "stderr": "[validate] deliverables\\acceptance\\fixtures\\role.json /scenes/0/cast/left: Unknown character missing\n"
+  },
+  {
+    "case": "background",
+    "pointer": "/scenes/0/background",
+    "engineRequests": 0,
+    "command": [
+      "node",
+      ".build/src/cli/index.js",
+      "render",
+      "deliverables\\acceptance\\fixtures\\background.json",
+      "--assets",
+      "assets/manifest.json",
+      "--out",
+      "deliverables\\acceptance\\fixtures\\background.mp4"
+    ],
+    "voicevoxUrl": "http://127.0.0.1:19403",
+    "exitCode": 2,
+    "stdout": "",
+    "stderr": "[validate] deliverables\\acceptance\\fixtures\\background.json /scenes/0/background: Unknown background missing\n"
+  },
+  {
+    "case": "action",
+    "pointer": "/scenes/0/beats/0/action",
+    "engineRequests": 0,
+    "command": [
+      "node",
+      ".build/src/cli/index.js",
+      "render",
+      "deliverables\\acceptance\\fixtures\\action.json",
+      "--assets",
+      "assets/manifest.json",
+      "--out",
+      "deliverables\\acceptance\\fixtures\\action.mp4"
+    ],
+    "voicevoxUrl": "http://127.0.0.1:19403",
+    "exitCode": 2,
+    "stdout": "",
+    "stderr": "[validate] deliverables\\acceptance\\fixtures\\action.json /scenes/0/beats/0/action: Invalid enum value. Expected 'idle' | 'nod' | 'shake_head', received 'jump'\n"
+  },
+  {
+    "case": "subtitle",
+    "pointer": "/scenes/0/beats/0/zh",
+    "engineRequests": 0,
+    "command": [
+      "node",
+      ".build/src/cli/index.js",
+      "render",
+      "deliverables\\acceptance\\fixtures\\subtitle.json",
+      "--assets",
+      "assets/manifest.json",
+      "--out",
+      "deliverables\\acceptance\\fixtures\\subtitle.mp4"
+    ],
+    "voicevoxUrl": "http://127.0.0.1:19403",
+    "exitCode": 2,
+    "stdout": "",
+    "stderr": "[validate] deliverables\\acceptance\\fixtures\\subtitle.json /scenes/0/beats/0/zh: Text exceeds two visual lines. Shorten the text.\n"
+  },
+  {
+    "case": "emotion",
+    "pointer": "/scenes/0/beats/0/emotion",
+    "engineRequests": 0,
+    "command": [
+      "node",
+      ".build/src/cli/index.js",
+      "render",
+      "deliverables\\acceptance\\fixtures\\emotion.json",
+      "--assets",
+      "assets/manifest.json",
+      "--out",
+      "deliverables\\acceptance\\fixtures\\emotion.mp4"
+    ],
+    "voicevoxUrl": "http://127.0.0.1:19403",
+    "exitCode": 2,
+    "stdout": "",
+    "stderr": "[validate] deliverables\\acceptance\\fixtures\\emotion.json /scenes/0/beats/0/emotion: Invalid enum value. Expected 'neutral' | 'happy' | 'surprised' | 'nervous', received 'unknown'\n"
+  },
+  {
+    "case": "voice",
+    "pointer": "/scenes/1/voiceOverrides/right",
+    "engineRequests": 0,
+    "command": [
+      "node",
+      ".build/src/cli/index.js",
+      "render",
+      "deliverables\\acceptance\\fixtures\\voice.json",
+      "--assets",
+      "assets/manifest.json",
+      "--out",
+      "deliverables\\acceptance\\fixtures\\voice.mp4"
+    ],
+    "voicevoxUrl": "http://127.0.0.1:19403",
+    "exitCode": 2,
+    "stdout": "",
+    "stderr": "[validate] deliverables\\acceptance\\fixtures\\voice.json /scenes/1/voiceOverrides/right: Unknown voice preset unknown\n"
+  },
+  {
+    "case": "location",
+    "pointer": "/scenes/0/locationTag",
+    "engineRequests": 0,
+    "command": [
+      "node",
+      ".build/src/cli/index.js",
+      "render",
+      "deliverables\\acceptance\\fixtures\\location.json",
+      "--assets",
+      "assets/manifest.json",
+      "--out",
+      "deliverables\\acceptance\\fixtures\\location.mp4"
+    ],
+    "voicevoxUrl": "http://127.0.0.1:19403",
+    "exitCode": 2,
+    "stdout": "",
+    "stderr": "[validate] deliverables\\acceptance\\fixtures\\location.json /scenes/0/locationTag: Location outdoors is not declared by reception_room\n"
+  }
+]

@@ -1,8 +1,14 @@
-# 日语学习动画 CLI · V1.2
+# 日语学习动画工作台
 
-用 UTF-8 JSON 剧本、原创分层 PNG 和本机 VOICEVOX 生成 1920×1080、30 fps、H.264/AAC 的便利店教学动画。剧本格式见 [技术设计](docs/Japanese_Animation_Design_v1.0.md)，可从 [第一集](examples/episode-01.json) 或 [第二集](examples/episode-02.json) 开始。编剧可在写作时读取 [角色档案](assets/character_profiles.json)。
+用 UTF-8 JSON 剧本、原创分层 PNG 和本机 VOICEVOX 生成 1920×1080、30 fps、H.264/AAC 的便利店教学动画。剧本格式见 [V1.2 技术设计](docs/versions/v1.2/Japanese_Animation_Design_v1.0.md)，可从 [第一集](examples/episode-01.json) 或 [第二集](examples/episode-02.json) 开始。编剧可在写作时读取 [角色档案](assets/character_profiles.json)。
+
+V1.3 在仓库根目录执行 `npm run web`，然后打开 [本地工作台](http://127.0.0.1:4173/)。可从「打开样例」体验三人场景、声线试听、角色表演和视频生成。AI 服务和共享角色素材由管理员在独立的运营页面配置，首次设置与访问方式见 [运营管理手册](docs/Deployment_and_Usage.md#初次设置运营管理员密码)。
 
 样片、声音试听和验收状态见 [V1.2 交付与验收](docs/V1.2_delivery.md)。
+
+各版本配套的需求、设计和验收见 [文档版本索引](docs/README.md)。
+
+首次安装、启动配音服务和制作视频可参照 [简明部署与操作手册](docs/Deployment_and_Usage.md)。
 
 ## 环境
 
@@ -39,6 +45,24 @@ ffprobe -v error -show_streams -show_format -of json out/family-gift.mp4
 
 按实际路径设置 `CHROME_PATH`，例如 `/usr/bin/chromium`。两平台都可以先运行 `npm run build`，再用 `node .build/src/cli/index.js` 加相同参数。
 
+## 角色选择与自定义
+
+内置四个分层角色 `mika`（美香）、`ren`（蓮）、`aoi`（葵）、`haru`（陽）。打开 [角色预览图](assets/character-preview.png) 比较外观，或运行 `npm run cli -- characters` 查看角色 ID、素材类型和默认声音。使用自己的清单时加 `--assets 路径/manifest.json`。
+
+在每个场景的 `cast` 中按 ID 选角。台词的 `speaker` 仍然填写 `left` 或 `right`，同一角色 ID 可以跨场景使用。
+
+```json
+"cast": { "left": "aoi", "right": "haru" }
+```
+
+自定义角色时，把 PNG 放在素材清单同目录或其子目录，推荐使用裁好的透明背景半身图。在素材清单的 `characters` 中添加一个独立 ID，并在剧本里引用它。下面是新增角色的配置片段。
+
+```json
+"my_actor": { "image": "portraits/my-actor.png", "voiceKey": "ren" }
+```
+
+单图角色可配音、切近景和播放整张图的点头或摇头动效。分层角色可以额外切换表情并按声音变化更新口型，素材结构可参考内置角色。同一外观可通过 `voiceOverrides` 配合不同的声音。
+
 ## 声音选择与试听
 
 ```text
@@ -61,6 +85,6 @@ npm run cli -- preview-voice --voice kotaro --text "こんにちは。写真を�
 
 ## 素材署名
 
-美香、蓮、便利店、会客室、柜台、购物袋、照片、手帕和示例剧本为本项目原创。PNG 随仓库提供，也可用 `python tools/draw_assets.py` 和 Pillow 10.2.0 重建。字幕使用 Google Fonts 的 Noto Sans JP 和 Noto Sans SC，分别随附 SIL OFL 1.1 许可。 [Noto Sans JP](https://github.com/google/fonts/tree/main/ofl/notosansjp) · [Noto Sans SC](https://github.com/google/fonts/tree/main/ofl/notosanssc)
+美香、蓮、葵、陽、便利店、会客室、柜台、购物袋、照片、手帕和示例剧本为本项目原创。PNG 随仓库提供，也可用 `python tools/draw_assets.py` 和 Pillow 10.2.0 重建。字幕使用 Google Fonts 的 Noto Sans JP 和 Noto Sans SC，分别随附 SIL OFL 1.1 许可。 [Noto Sans JP](https://github.com/google/fonts/tree/main/ofl/notosansjp) · [Noto Sans SC](https://github.com/google/fonts/tree/main/ofl/notosanssc)
 
 样片与试听按实际使用的预设署名，完整名单见 [声音目录](assets/voices.json)。MP4 也在 comment 中记录对应署名。发布样片或转发试听时一并保留署名与原音源使用条款。更换声音时按对应音源条款署名，并核对自身的 Remotion 使用许可。 [VOICEVOX 条款](https://voicevox.hiroshiba.jp/term/) · [四国めたん](https://voicevox.hiroshiba.jp/product/shikoku_metan/) · [VirVox 声库条款](https://www.virvoxproject.com/voicevoxの利用規約) · [小夜/SAYO 条款](https://316soramegu.wixsite.com/sayo-official/guideline) · [Remotion 许可](https://www.remotion.dev/pricing)
