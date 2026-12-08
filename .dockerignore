@@ -1,0 +1,11 @@
+node_modules
+.build
+.local
+.git
+.animation-cache
+.animation-work
+out
+deliverables
+__pycache__
+assets/.workbench
+assets/.workbench-manifest.json*

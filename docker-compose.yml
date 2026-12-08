@@ -1,0 +1,31 @@
+name: autoanimation
+
+services:
+  voicevox:
+    image: voicevox/voicevox_engine:cpu-0.26.2
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:50021:50021"
+
+  app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      - voicevox
+    environment:
+      VOICEVOX_URL: http://voicevox:50021
+    shm_size: 1gb
+    ports:
+      - "127.0.0.1:4173:14173"
+      - "127.0.0.1:4174:14174"
+    volumes:
+      - out:/app/out
+      - admin:/app/.local
+      - cache:/app/.animation-cache
+
+volumes:
+  out:
+  admin:
+  cache:
