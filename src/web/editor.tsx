@@ -1,4 +1,4 @@
-import type {ActorAction, CastMember, Dialogue, ModernScene} from '../script/schema.js';
+import type {ActorAction, CastMember, Dialogue, EffectCue, ModernScene} from '../script/schema.js';
 import type {Catalog} from './ai.js';
 
 type Choice = {id: string; label?: string; disabled?: boolean};
@@ -14,7 +14,11 @@ export function Select({label, value, entries, onChange, blank}: {
 export const positions: CastMember['position'][] = ['left', 'center', 'right'];
 export const atPosition = [{id: 'left', label: '左侧'}, {id: 'center', label: '中间'}, {id: 'right', label: '右侧'}];
 const actions = [{id: 'idle', label: '静止'}, {id: 'nod', label: '点头'}, {id: 'shake_head', label: '摇头'},
-  {id: 'show_prop', label: '展示道具'}, {id: 'reach', label: '伸手递出'}, {id: 'receive', label: '伸手接住'}];
+  {id: 'show_prop', label: '展示道具'}, {id: 'reach', label: '伸手递出'}, {id: 'receive', label: '伸手接住'},
+  {id: 'bow', label: '鞠躬'}, {id: 'jump', label: '跳起'}, {id: 'lean', label: '前倾'}, {id: 'enter', label: '入场'}, {id: 'exit', label: '退场'}];
+const poseChoices = [{id: 'wave', label: '挥手'}, {id: 'cheer', label: '举手欢呼'}, {id: 'forehead', label: '扶额'}, {id: 'think', label: '托腮'}];
+const effectChoices = [{id: 'sweat', label: '汗滴'}, {id: 'exclaim', label: '！'}, {id: 'question', label: '？'}, {id: 'sparkle', label: '闪光'},
+  {id: 'anger', label: '生气符号'}, {id: 'heart', label: '爱心'}, {id: 'thought', label: '想法气泡'}];
 const expressions = [{id: 'neutral', label: '常态'}, {id: 'smile', label: '微笑'}, {id: 'surprised', label: '惊喜'}];
 const goals = [{id: 'card', label: '词卡'}, {id: 'prop_closeup', label: '道具特写'}, {id: 'action_demo', label: '动作示意'}, {id: 'size_compare', label: '大小对比'}];
 const wordKinds = [{id: 'noun', label: '名词'}, {id: 'verb', label: '动词'}, {id: 'adjective', label: '形容词'}];
@@ -60,6 +64,8 @@ export function PerformanceEditor({line, scene, catalog, onChange, onPropCloseup
   const movement = performance.actors ?? [];
   const propChanges = performance.props ?? [];
   const cameras = performance.camera ?? [];
+  const effects = performance.effects ?? [];
+  const setEffect = (i: number, patch: Partial<EffectCue>) => set({effects: changeAt(effects, i, patch)});
   const actors = scene.cast.map(actor => ({id: actor.id, label: actor.displayName}));
   const props = (scene.props ?? []).map(item => ({id: item.id, label: `${item.assetId} · ${item.id}`}));
   const supports = (id: string) => catalog.characters.find(item => item.id === scene.cast.find(actor => actor.id === id)?.assetId);
@@ -70,11 +76,14 @@ export function PerformanceEditor({line, scene, catalog, onChange, onPropCloseup
     <h3>角色动作</h3>
     {movement.map((item, index) => <div className="edit-row" key={index}>
       <Select label="动作角色" value={item.actor} entries={actors} onChange={actor => setActor(index, {actor, action: gestures.has(item.action ?? '') && !supports(actor)?.gesture ? 'idle' : item.action,
-        expression: item.expression && supports(actor)?.expressions.includes(item.expression) ? item.expression : undefined})}/>
-      <Select label="动作" value={item.action ?? ''} blank="仅表情" entries={actions.map(action => ({...action, disabled: gestures.has(action.id) && !supports(item.actor)?.gesture}))}
+        expression: item.expression && supports(actor)?.expressions.includes(item.expression) ? item.expression : undefined,
+        pose: item.pose && supports(actor)?.poses.includes(item.pose) ? item.pose : undefined})}/>
+      <Select label="动作" value={item.action ?? ''} blank="无动作" entries={actions.map(action => ({...action, disabled: gestures.has(action.id) && !supports(item.actor)?.gesture}))}
         onChange={action => setActor(index, {action: (action || undefined) as ActorAction['action']})}/>
       <Select label="表情" value={item.expression ?? ''} blank="沿用台词" entries={expressions.filter(e => supports(item.actor)?.expressions.includes(e.id))}
         onChange={expression => setActor(index, {expression: (expression || undefined) as ActorAction['expression']})}/>
+      <Select label="姿势" value={item.pose ?? ''} blank="无姿势" entries={poseChoices.filter(p => supports(item.actor)?.poses.includes(p.id))}
+        onChange={pose => setActor(index, {pose: (pose || undefined) as ActorAction['pose']})}/>
       <Time label="开始" value={item.start} onChange={start => setActor(index, {start})}/>
       <Time label="结束" end value={item.end} onChange={end => setActor(index, {end})}/>
       {gestures.has(item.action ?? '') && <Select label="动作道具" value={item.prop ?? ''} entries={props} blank="请选择" onChange={prop => setActor(index, {prop})}/>}
@@ -84,6 +93,18 @@ export function PerformanceEditor({line, scene, catalog, onChange, onPropCloseup
         <button onClick={() => onPropCloseup(item.prop!, item.start)}>动作改用道具特写</button>}
     </div>)}
     <button onClick={() => set({actors: [...movement, {actor: line.speaker, action: 'nod', start: 0, end: .45}]})}>添加动作</button>
+
+    <h3>特效</h3>
+    {effects.map((item, index) => <div className="edit-row" key={index}>
+      <Select label="特效角色" value={item.actor} entries={actors} onChange={actor => setEffect(index, {actor})}/>
+      <Select label="特效" value={item.type} entries={effectChoices} onChange={type => setEffect(index, {type: type as EffectCue['type'],
+        prop: type === 'thought' ? item.prop ?? catalog.props[0]?.id : undefined})}/>
+      {item.type === 'thought' && <Select label="气泡图片" value={item.prop ?? ''} entries={catalog.props} blank="请选择" onChange={prop => setEffect(index, {prop})}/>}
+      <Time label="特效开始" value={item.start} onChange={start => setEffect(index, {start})}/>
+      <Time label="特效结束" end value={item.end} onChange={end => setEffect(index, {end})}/>
+      <button className="quiet" onClick={() => set({effects: effects.filter((_, i) => i !== index)})}>删除特效</button>
+    </div>)}
+    <button onClick={() => set({effects: [...effects, {type: 'exclaim', actor: line.speaker, start: 0, end: .5}]})}>添加特效</button>
 
     <h3>镜头</h3>
     {cameras.map((camera, index) => <div className="edit-row" key={index}>

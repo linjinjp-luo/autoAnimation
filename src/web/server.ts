@@ -75,6 +75,7 @@ async function catalog(): Promise<Catalog> {
   return {
     characters: Object.entries(manifest.characters).map(([id, actor]) => ({id, label: profiles?.[id]?.displayName ?? custom[id]?.label ?? id,
       voice: actor.voiceKey, gesture: 'gesture' in actor && !!actor.gesture, expressions: 'expressions' in actor ? Object.keys(actor.expressions) : [],
+      poses: 'poses' in actor ? Object.keys(actor.poses ?? {}) : [],
       image: image('image' in actor ? actor.image : actor.expressions.neutral)})),
     props: Object.entries(manifest.props).map(([id, item]) => ({id, image: image(item.image)})),
     backgrounds: Object.entries(manifest.backgrounds).map(([id, item]) => ({id, locationTags: item.locationTags ?? [], maxCast: item.maxCast ?? 2, image: image(item.base)})),

@@ -79,6 +79,11 @@ async function renderPicture(job: string, assets: Awaited<ReturnType<typeof load
       character.expressions[key] = paths.get(character.expressions[key]!)!;
     }
     for (const key of Object.keys(character.mouths) as (keyof typeof character.mouths)[]) character.mouths[key] = paths.get(character.mouths[key])!;
+    for (const layers of Object.values(character.poses ?? {})) {
+      if (!layers) continue;
+      layers.body = layers.body.map(layer => paths.get(layer)!);
+      if (layers.front) layers.front = paths.get(layers.front)!;
+    }
   }
   for (const background of Object.values(manifest.backgrounds)) {
     background.base = paths.get(background.base)!;

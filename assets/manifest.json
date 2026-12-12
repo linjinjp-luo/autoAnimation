@@ -23,6 +23,30 @@
       "body": "haru-body.png", "blink": "haru-blink.png", "gesture": {"sleeve": "#478c91", "skin": "#deb08b"},
       "expressions": {"neutral": "haru-neutral.png", "smile": "haru-smile.png", "surprised": "haru-surprised.png"},
       "mouths": {"closed": "haru-closed.png", "small": "haru-small.png", "open": "haru-open.png"}
+    },
+    "mei": {
+      "voiceKey": "mika", "width": 600, "height": 820, "headPivot": {"x": 300, "y": 410},
+      "body": "mei-body.png", "blink": "mei-blink.png", "gesture": {"sleeve": "#9cc8e8", "skin": "#f5dcc0"},
+      "expressions": {"neutral": "mei-neutral.png", "smile": "mei-smile.png", "surprised": "mei-surprised.png"},
+      "mouths": {"closed": "mei-closed.png", "small": "mei-small.png", "open": "mei-open.png"},
+      "poses": {
+        "wave": {"body": ["mei-pose-wave-0.png", "mei-pose-wave-1.png"]},
+        "cheer": {"body": ["mei-pose-cheer-0.png", "mei-pose-cheer-1.png"]},
+        "forehead": {"body": ["mei-pose-forehead.png"], "front": "mei-pose-forehead-front.png"},
+        "think": {"body": ["mei-pose-think.png"], "front": "mei-pose-think-front.png"}
+      }
+    },
+    "tanu": {
+      "voiceKey": "ren", "width": 600, "height": 820, "headPivot": {"x": 300, "y": 410},
+      "body": "tanu-body.png", "blink": "tanu-blink.png", "gesture": {"sleeve": "#47506e", "skin": "#c08a5b"},
+      "expressions": {"neutral": "tanu-neutral.png", "smile": "tanu-smile.png", "surprised": "tanu-surprised.png"},
+      "mouths": {"closed": "tanu-closed.png", "small": "tanu-small.png", "open": "tanu-open.png"},
+      "poses": {
+        "wave": {"body": ["tanu-pose-wave-0.png", "tanu-pose-wave-1.png"]},
+        "cheer": {"body": ["tanu-pose-cheer-0.png", "tanu-pose-cheer-1.png"]},
+        "forehead": {"body": ["tanu-pose-forehead.png"], "front": "tanu-pose-forehead-front.png"},
+        "think": {"body": ["tanu-pose-think.png"], "front": "tanu-pose-think-front.png"}
+      }
     }
   },
   "backgrounds": {
@@ -33,11 +57,16 @@
     "reception_room": {
       "base": "reception.png", "locationTags": ["reception_room", "indoors"], "maxCast": 3,
       "supportedShots": ["counter_two_shot", "reaction_closeup", "prop_closeup"]
+    },
+    "office": {
+      "base": "office.png", "foreground": "office-desk.png", "locationTags": ["office", "indoors"], "maxCast": 3,
+      "supportedShots": ["counter_two_shot", "reaction_closeup", "prop_closeup"]
     }
   },
   "props": {
     "shopping_bag": {"image": "bag.png"},
     "family_photo": {"image": "family-photo.png"},
-    "embroidered_handkerchief": {"image": "handkerchief.png"}
+    "embroidered_handkerchief": {"image": "handkerchief.png"},
+    "thermometer": {"image": "thermometer.png"}
   }
 }

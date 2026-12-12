@@ -24,6 +24,18 @@
       "appearance": "蓝黑色短发，圆框眼镜，青蓝色外套",
       "traits": ["稳重", "爱观察"],
       "speech": {"register": "polite", "habits": ["先听完再回答", "会补充简单的理由"], "examplesJa": ["はい、よく分かりました。", "こちらのほうが便利です。"]}
+    },
+    "mei": {
+      "displayName": "メイ（羊）",
+      "appearance": "白色卷毛羊，耳朵向两侧下垂，浅蓝衬衫，红色挂绳工牌",
+      "traits": ["认真", "有点怕麻烦别人"],
+      "speech": {"register": "polite", "habits": ["开口前先说すみません", "请求时用〜ていただけませんか"], "examplesJa": ["すみません、少しよろしいですか。", "はい、気をつけます。"]}
+    },
+    "tanu": {
+      "displayName": "タヌ（狸）",
+      "appearance": "棕色狸猫，深色眼罩和浓眉，藏青西装，红领带",
+      "traits": ["表面严厉", "关心下属"],
+      "speech": {"register": "casual", "habits": ["对下属用简体和〜ぞ・〜よ", "先问情况再给指示"], "examplesJa": ["どうした。大丈夫か。", "無理をしないで、早く帰れよ。"]}
     }
   }
 }

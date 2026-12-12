@@ -2,7 +2,7 @@
 
 | 产品版本 | 状态 | 需求 | 设计 | 交付和验收 |
 | --- | --- | --- | --- | --- |
-| V1.3 | 本地工作台、运营权限与多 AI 服务，待真实模型验收 | [当前 PRD](Japanese_Animation_PRD_v1.0.md) | [当前技术设计](Japanese_Animation_Design_v1.0.md) | [AC-15～26 验收记录](V1.3_acceptance.md) |
+| V1.3 | 本地工作台、运营权限、多 AI 服务与表演第一期（姿势、特效、入退场） | [当前 PRD](Japanese_Animation_PRD_v1.0.md) | [当前技术设计](Japanese_Animation_Design_v1.0.md) | [AC-15～28 验收记录](V1.3_acceptance.md) |
 | V1.2 | CLI 交付基线，含角色选择与自定义补充 | [V1.2 PRD](versions/v1.2/Japanese_Animation_PRD_v1.0.md) | [V1.2 技术设计](versions/v1.2/Japanese_Animation_Design_v1.0.md) | [交付说明](V1.2_delivery.md) · [AC-01～13 复跑记录](V1.2_acceptance_2026-12-08.md) · [部署与操作手册](Deployment_and_Usage.md) |
 
 V1.2 快照来自升级至 V1.3 草案前的 Git 暂存版本，归档时调整了相对链接。提交 `0128e78` 保留了更早的 V1.2 CLI 文档。两份文档的「修订记录」也保留了 V1.1 的改动摘要。

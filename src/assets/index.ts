@@ -2,11 +2,12 @@ import {lstat, realpath, stat, readFile} from 'node:fs/promises';
 import {dirname, isAbsolute, relative, resolve, sep} from 'node:path';
 import {loadImage} from '@napi-rs/canvas';
 import {z} from 'zod';
-import {expressions, Invalid, isModern, loadJson, mouths, resolveExpression, sceneCast, shots, text, type Script} from '../script/schema.js';
+import {expressions, Invalid, isModern, loadJson, mouths, poses, resolveExpression, sceneCast, shots, text, type Pose, type Script} from '../script/schema.js';
 import {checkPerformance} from '../script/performance.js';
 
 const image = text.refine(value => /\.png$/i.test(value), 'Expected PNG path');
 const size = z.number().int().positive().max(4096);
+const poseLayers = z.object({body: z.array(image).min(1).max(4), front: image.optional()}).strict();
 const layeredCharacter = z.object({
   voiceKey: text, width: size, height: size, body: image,
   headPivot: z.object({x: z.number().nonnegative(), y: z.number().nonnegative()}).strict(),
@@ -14,6 +15,9 @@ const layeredCharacter = z.object({
   mouths: z.object({closed: image, small: image, open: image}).strict(),
   blink: image.optional(),
   gesture: z.object({sleeve: z.string().regex(/^#[\da-f]{6}$/i), skin: z.string().regex(/^#[\da-f]{6}$/i)}).strict().optional(),
+  // 姿势替换身体层；多张身体图按固定节奏交替（如挥手），front 是画在脸前的手，随头部一起动
+  poses: z.object({wave: poseLayers.optional(), cheer: poseLayers.optional(), forehead: poseLayers.optional(),
+    think: poseLayers.optional()} satisfies Record<Pose, unknown>).strict().optional(),
 }).strict().refine(c => c.headPivot.x <= c.width && c.headPivot.y <= c.height, {
   path: ['headPivot'], message: 'Pivot must lie inside the character canvas',
 });
@@ -91,6 +95,12 @@ export async function loadAssets(file: string) {
     }
     for (const key of mouths) await checkImage(value.mouths[key], [...path, 'mouths', key], value.width, value.height);
     if (value.blink) await checkImage(value.blink, [...path, 'blink'], value.width, value.height);
+    for (const pose of poses) {
+      const layers = value.poses?.[pose];
+      if (!layers) continue;
+      for (const [i, layer] of layers.body.entries()) await checkImage(layer, [...path, 'poses', pose, 'body', String(i)], value.width, value.height);
+      if (layers.front) await checkImage(layers.front, [...path, 'poses', pose, 'front'], value.width, value.height);
+    }
   }
   for (const [id, value] of Object.entries(manifest.backgrounds)) {
     const base = await checkImage(value.base, ['backgrounds', id, 'base']);

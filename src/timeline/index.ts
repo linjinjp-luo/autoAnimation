@@ -1,4 +1,4 @@
-import {isModern, resolveExpression, type ActorAction, type CameraCue, type CastMember, type Dialogue, type Expression,
+import {isModern, resolveExpression, type ActorAction, type CameraCue, type CastMember, type Dialogue, type EffectCue, type Expression,
   type ModernScene, type Mouth, type PropAction, type Script, type Teaching} from '../script/schema.js';
 import type {BeatCaption, Caption, TeachingCaption} from '../render/captions.js';
 
@@ -14,6 +14,7 @@ export type FramePerformance = {
   actors: (ActorAction & Interval)[];
   props: (Timed<PropAction> & {transition?: Interval})[];
   camera: Timed<CameraCue>[];
+  effects?: (EffectCue & Interval)[];
 };
 export type DialogueEvent = EventBase & DialogueShot & MeasuredAudio & {
   type: 'dialogue'; speaker: string; emotion: NonNullable<Dialogue['emotion']>; performance?: FramePerformance;
@@ -34,6 +35,8 @@ function compilePerformance(data: NonNullable<Dialogue['performance']>, start: n
   const actors = (data.actors ?? []).map(cue => ({...cue, startFrame: frameAt(cue.start), endFrame: frameAt(cue.end)}));
   const camera = (data.camera ?? []).map(cue => ({...cue, frame: frameAt(cue.at)})).sort((a, b) => a.frame - b.frame);
   if (actors.some(cue => cue.endFrame <= cue.startFrame)) throw new Error(`${location}: insufficient frames for an actor action`);
+  const effects = (data.effects ?? []).map(cue => ({...cue, startFrame: frameAt(cue.start), endFrame: frameAt(cue.end)}));
+  if (effects.some(cue => cue.endFrame <= cue.startFrame)) throw new Error(`${location}: insufficient frames for an effect`);
   if (camera.some((cue, i) => i > 0 && camera[i - 1].frame === cue.frame)) throw new Error(`${location}: camera changes quantize to the same frame`);
   const props: FramePerformance['props'] = [];
   for (const cue of [...(data.props ?? [])].sort((a, b) => a.at - b.at)) {
@@ -58,7 +61,7 @@ function compilePerformance(data: NonNullable<Dialogue['performance']>, start: n
     }
     props.push({...cue, frame, transition: {startFrame, endFrame}});
   }
-  return {actors, props, camera};
+  return {actors, props, camera, ...(effects.length ? {effects} : {})};
 }
 
 export function analyzeWav(bytes: Buffer) {

@@ -44,9 +44,14 @@ const castMember = z.object({id: text, displayName: text, assetId: text,
   position: z.enum(['left', 'center', 'right']), voiceKey: text.optional()}).strict();
 const progress = z.number().min(0).max(1);
 const instant = progress.lt(1);
+export const poses = ['wave', 'cheer', 'forehead', 'think'] as const;
+export const motions = ['bow', 'jump', 'lean', 'enter', 'exit'] as const;
+export const effectTypes = ['sweat', 'exclaim', 'question', 'sparkle', 'anger', 'heart', 'thought'] as const;
 const actorAction = z.object({actor: text, start: progress, end: progress,
-  action: z.enum(['idle', 'nod', 'shake_head', 'show_prop', 'reach', 'receive']).optional(),
-  expression: z.enum(expressions).optional(), prop: text.optional()}).strict();
+  action: z.enum(['idle', 'nod', 'shake_head', 'show_prop', 'reach', 'receive', ...motions]).optional(),
+  expression: z.enum(expressions).optional(), pose: z.enum(poses).optional(), prop: text.optional()}).strict();
+const effectCue = z.object({type: z.enum(effectTypes), actor: text, start: progress, end: progress,
+  prop: text.optional()}).strict();
 const propAction = z.discriminatedUnion('type', [
   z.object({type: z.literal('hold'), prop: text, actor: text, at: instant}).strict(),
   z.object({type: z.literal('handoff'), prop: text, from: text, to: text, at: instant}).strict(),
@@ -59,7 +64,7 @@ const cameraCue = z.discriminatedUnion('type', [
 ]);
 const modernDialogue = dialogue.extend({speaker: text, addressees: z.array(text).max(2).optional(),
   performance: z.object({actors: z.array(actorAction).max(24).optional(), props: z.array(propAction).max(24).optional(),
-    camera: z.array(cameraCue).max(24).optional()}).strict().optional()});
+    camera: z.array(cameraCue).max(24).optional(), effects: z.array(effectCue).max(24).optional()}).strict().optional()});
 const modernScene = scene.omit({cast: true, voiceOverrides: true, beats: true}).extend({
   cast: z.array(castMember).min(1).max(3), autoMotion: z.enum(['on', 'off']).optional(),
   props: z.array(z.object({id: text, assetId: text, initialHolder: text.optional()}).strict()).optional(),
@@ -87,6 +92,8 @@ export type ModernScene = z.infer<typeof modernScene>;
 export type Scene = ModernScene | z.infer<typeof scene>;
 export type ActorAction = z.infer<typeof actorAction>;
 export type CameraCue = z.infer<typeof cameraCue>;
+export type EffectCue = z.infer<typeof effectCue>;
+export type Pose = typeof poses[number];
 export type PropAction = z.infer<typeof propAction>;
 export type Teaching = z.infer<typeof teaching>;
 export type Expression = typeof expressions[number];

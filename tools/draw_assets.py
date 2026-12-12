@@ -1,7 +1,8 @@
 """Regenerate the project's original PNG layers with Pillow."""
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 import random
+import sys
 
 ROOT = Path(__file__).resolve().parents[1] / 'assets'
 SCALE = 2
@@ -40,6 +41,24 @@ class Art:
 
     def save(self, name):
         self.image.resize(self.size, Image.Resampling.LANCZOS).save(ROOT / name, optimize=True)
+
+    # 粗描边扁平画风（动物角色和办公室）使用的辅助方法
+    def oval(self, coords, fill, width=7, outline=None):
+        self.draw('ellipse', coords, fill, outline=outline or INK, width=width * SCALE)
+
+    def card(self, coords, fill, radius=0, width=6):
+        self.draw('rounded_rectangle', coords, fill, radius=radius * SCALE, outline=INK, width=width * SCALE)
+
+    def shape(self, points, fill, width=6):
+        self.draw('polygon', points, fill, outline=INK, width=width * SCALE)
+
+    def blush(self, coords, color=(244, 128, 138, 150), blur=9):
+        layer = Image.new('RGBA', self.image.size)
+        ImageDraw.Draw(layer).ellipse([c * SCALE for c in coords], fill=color)
+        self.image.alpha_composite(layer.filter(ImageFilter.GaussianBlur(blur * SCALE)))
+
+
+INK = '#2e2a2b'
 
 
 def store():
@@ -276,6 +295,284 @@ def teaching_props():
     art.save('handkerchief.png')
 
 
+def mirror(points):
+    return [(600 - x, y) for x, y in points]
+
+
+def sheep_head(art, face):
+    wool, skin = '#fffaf0', '#f5dcc0'
+    for x0, x1 in ((30, 150), (450, 570)):
+        art.oval((x0, 232, x1, 292), '#efcfae')
+        art.ellipse((x0 + 20, 246, x1 - 20, 278), '#f3a9a9')
+    puffs = [(300, 88), (220, 108), (380, 108), (162, 168), (438, 168), (140, 250), (460, 250),
+             (165, 330), (435, 330), (225, 380), (375, 380), (300, 395)]
+    for x, y in puffs:
+        art.oval((x - 62, y - 58, x + 62, y + 58), wool)
+    for x, y in puffs:
+        art.ellipse((x - 55, y - 51, x + 55, y + 51), wool)
+    art.ellipse((150, 110, 450, 380), wool)
+    art.oval((198, 150, 402, 392), skin)
+    for x, y in ((248, 160), (300, 148), (352, 160)):
+        art.oval((x - 40, y - 34, x + 40, y + 34), wool)
+    art.ellipse((214, 150, 386, 185), wool)
+    art.blush((206, 288, 258, 322))
+    art.blush((342, 288, 394, 322))
+    for x in (255, 345):
+        y = 262
+        if face == 'neutral':
+            art.ellipse((x - 12, y - 17, x + 12, y + 17), INK)
+            art.ellipse((x - 6, y - 11, x + 1, y - 3), '#ffffff')
+        elif face == 'smile':
+            art.arc((x - 17, y - 6, x + 17, y + 22), 200, 340, INK, 6)
+        elif face == 'surprised':
+            art.oval((x - 17, y - 23, x + 17, y + 23), '#ffffff', 5)
+            art.ellipse((x - 8, y - 6, x + 8, y + 12), INK)
+            art.arc((x - 20, y - 52, x + 20, y - 28), 200, 340, INK, 5)
+        else:
+            art.arc((x - 16, y - 14, x + 16, y + 10), 20, 160, INK, 6)
+    art.ellipse((289, 290, 311, 304), '#e58f96')
+
+
+def tanuki_head(art, face):
+    fur, dark, cream = '#c08a5b', '#5b3a2a', '#f6e6c8'
+    for x0 in (148, 352):
+        art.oval((x0, 68, x0 + 100, 168), dark)
+        art.ellipse((x0 + 22, 90, x0 + 78, 146), '#8a5a3e')
+    art.oval((135, 95, 465, 415), fur)
+    art.polygon([(278, 98), (322, 98), (300, 142)], '#a8724a')
+    patch = [(178, 252), (202, 222), (254, 218), (292, 244), (286, 292), (240, 308), (194, 294)]
+    art.polygon(patch, dark)
+    art.polygon(mirror(patch), dark)
+    art.blush((186, 312, 246, 346))
+    art.blush((354, 312, 414, 346))
+    art.oval((228, 272, 372, 376), cream)
+    art.oval((282, 284, 318, 308), INK, 3)
+    art.line([(300, 308), (300, 324)], INK, 4)
+    for x, side in ((240, -1), (360, 1)):
+        y = 258
+        lift = 14 if face == 'surprised' else 0
+        art.line([(x - 30 * side, y - 46 - lift), (x + 20 * side, y - 40 - lift - (6 if face == 'smile' else 0))], dark, 11)
+        if face == 'neutral':
+            art.ellipse((x - 14, y - 15, x + 14, y + 15), '#fffaf0')
+            art.ellipse((x - 8, y - 8, x + 8, y + 12), INK)
+            art.ellipse((x - 4, y - 5, x + 1, y), '#ffffff')
+        elif face == 'smile':
+            art.arc((x - 17, y - 4, x + 17, y + 24), 200, 340, '#fffaf0', 6)
+        elif face == 'surprised':
+            art.ellipse((x - 19, y - 21, x + 19, y + 21), '#fffaf0')
+            art.ellipse((x - 6, y - 4, x + 6, y + 9), INK)
+        else:
+            art.arc((x - 16, y - 12, x + 16, y + 12), 20, 160, '#fffaf0', 6)
+
+
+def sheep_body(art, left=True, right=True):
+    shirt = '#9cc8e8'
+    art.oval((150, 400, 450, 860), shirt)
+    if left:
+        art.line([(188, 520), (200, 640), (232, 730)], INK, 6)
+    if right:
+        art.line([(412, 520), (400, 640), (368, 730)], INK, 6)
+    art.shape([(238, 404), (300, 456), (362, 404), (346, 392), (300, 428), (254, 392)], '#ffffff', 5)
+    art.line([(262, 440), (290, 560)], '#d9534f', 7)
+    art.line([(338, 440), (310, 560)], '#d9534f', 7)
+    art.card((262, 548, 338, 642), '#ffffff', 8, 5)
+    art.box((276, 562, 324, 598), '#cfe3f0', 4)
+    art.line([(278, 616), (322, 616)], '#a7b8c4', 4)
+    art.line([(278, 628), (310, 628)], '#a7b8c4', 4)
+
+
+def tanuki_body(art, left=True, right=True):
+    suit = '#47506e'
+    art.oval((145, 400, 455, 860), suit)
+    if left:
+        art.line([(184, 520), (196, 640), (228, 730)], INK, 6)
+    if right:
+        art.line([(416, 520), (404, 640), (372, 730)], INK, 6)
+    art.shape([(246, 402), (300, 520), (354, 402)], '#ffffff', 5)
+    art.shape([(288, 428), (312, 428), (320, 522), (300, 548), (280, 522)], '#d24b45', 4)
+    art.card((286, 406, 314, 432), '#b93a35', 4, 4)
+    art.line([(242, 404), (300, 572)], INK, 5)
+    art.line([(358, 404), (300, 572)], INK, 5)
+    art.shape([(370, 462), (408, 462), (389, 482)], '#ffffff', 3)
+    for y in (604, 660):
+        art.oval((292, y, 308, y + 16), '#2f3650', 3)
+
+
+ANIMAL_COLORS = {'mei': ('#9cc8e8', '#f5dcc0'), 'tanu': ('#47506e', '#5b3a2a')}
+
+
+def arm(art, points, sleeve, paw, cap=False):
+    """粗描边的袖管加手掌：points 依次为肩、肘、手。cap 为前景层的断口画圆头。"""
+    if cap:
+        x, y = points[0]
+        art.ellipse((x - 25, y - 25, x + 25, y + 25), INK)
+    art.line(points, INK, 50)
+    art.line(points, sleeve, 38)
+    for x, y in points[:-1]:
+        art.ellipse((x - 19, y - 19, x + 19, y + 19), sleeve)
+    x, y = points[-1]
+    art.oval((x - 27, y - 24, x + 27, y + 24), paw, 6)
+
+
+def animal_poses(name, body):
+    """姿势层：替换身体层的整身图，部分姿势附带画在脸前的手（front）。"""
+    sleeve, paw = ANIMAL_COLORS[name]
+    wave = [((410, 480), (515, 350), (552, 185)), ((410, 480), (522, 360), (578, 212))]
+    for i, points in enumerate(wave):
+        art = Art(600, 820)
+        body(art, right=False)
+        arm(art, list(points), sleeve, paw)
+        art.save(f'{name}-pose-wave-{i}.png')
+    for i, (lx, ly, ex) in enumerate(((48, 185, 85), (24, 210, 76))):
+        art = Art(600, 820)
+        body(art, left=False, right=False)
+        arm(art, [(190, 480), (ex, 350), (lx, ly)], sleeve, paw)
+        arm(art, [(410, 480), (600 - ex, 350), (600 - lx, ly)], sleeve, paw)
+        art.save(f'{name}-pose-cheer-{i}.png')
+    art = Art(600, 820)
+    body(art, right=False)
+    art.line([(410, 480), (520, 380), (468, 238)], INK, 50)
+    art.line([(410, 480), (520, 380), (468, 238)], sleeve, 38)
+    art.save(f'{name}-pose-forehead.png')
+    art = Art(600, 820)
+    arm(art, [(468, 238), (392, 198)], sleeve, paw, cap=True)
+    art.save(f'{name}-pose-forehead-front.png')
+    art = Art(600, 820)
+    body(art, right=False)
+    art.line([(405, 480), (428, 628)], INK, 50)
+    art.line([(405, 480), (428, 628)], sleeve, 38)
+    art.save(f'{name}-pose-think.png')
+    art = Art(600, 820)
+    arm(art, [(428, 628), (345, 402)], sleeve, paw, cap=True)
+    art.save(f'{name}-pose-think-front.png')
+
+
+def animal(name):
+    head, body = {'mei': (sheep_head, sheep_body), 'tanu': (tanuki_head, tanuki_body)}[name]
+    art = Art(600, 820)
+    body(art)
+    art.save(f'{name}-body.png')
+    animal_poses(name, body)
+    for face in ('neutral', 'smile', 'surprised', 'blink'):
+        art = Art(600, 820)
+        head(art, face)
+        art.save(f'{name}-{face}.png')
+    cy = 322 if name == 'mei' else 342
+    for shape in ('closed', 'small', 'open'):
+        art = Art(600, 820)
+        if shape == 'closed' and name == 'mei':
+            art.arc((284, cy - 16, 316, cy + 8), 20, 160, INK, 5)
+        elif shape == 'closed':
+            art.arc((276, cy - 22, 302, cy + 2), 20, 160, INK, 5)
+            art.arc((298, cy - 22, 324, cy + 2), 20, 160, INK, 5)
+        else:
+            h = 9 if shape == 'small' else 19
+            w = 11 if shape == 'small' else 19
+            art.oval((300 - w, cy - h, 300 + w, cy + h), '#7a3b45', 4)
+            if shape == 'open':
+                art.ellipse((300 - 10, cy + 3, 300 + 10, cy + h - 3), '#ef8c95')
+        art.save(f'{name}-{shape}.png')
+
+
+def office():
+    art = Art(1920, 1080)
+    for y in range(780):
+        art.box((0, y, 1919, y + 1), (253 - y // 90, 246 - y // 70, 206 - y // 45))
+    art.box((0, 0, 1919, 58), '#efe0a8')
+    art.line([(0, 58), (1920, 58)], INK, 4)
+    art.box((0, 760, 1919, 1079), '#dcc293')
+    art.line([(0, 760), (1920, 760)], INK, 5)
+    # 窗户、百叶窗和窗外的街景
+    art.card((700, 150, 1220, 560), '#ffffff', 10, 6)
+    art.box((724, 174, 1196, 536), '#c4e6f3')
+    for x, y, r in ((820, 240, 34), (866, 232, 44), (912, 246, 30), (1080, 300, 28), (1118, 292, 36)):
+        art.ellipse((x - r, y - r * .7, x + r, y + r * .7), '#ffffff')
+    rng = random.Random(7)
+    for x in range(724, 1196, 58):
+        top = rng.randint(360, 460)
+        art.box((x, top, min(x + 50, 1196), 536), '#9fc3d6')
+        for wy in range(top + 18, 520, 34):
+            for wx in (x + 12, x + 30):
+                if wx + 10 <= 1196:
+                    art.box((wx, wy, wx + 10, wy + 14), '#e6f3f8')
+    art.card((948, 174, 972, 536), '#ffffff', 0, 4)
+    art.card((724, 344, 1196, 364), '#ffffff', 0, 4)
+    art.card((684, 124, 1236, 176), '#f4e3b5', 8, 5)
+    for y in (140, 158):
+        art.line([(700, y), (1220, y)], '#d8c08a', 3)
+    # 挂钟（三点）、日历、文件柜和盆栽
+    art.oval((1330, 110, 1450, 230), '#ffffff', 7, '#c98e48')
+    art.oval((1338, 118, 1442, 222), '#ffffff', 3)
+    art.line([(1390, 170), (1390, 128)], INK, 6)
+    art.line([(1390, 170), (1424, 170)], INK, 8)
+    art.ellipse((1383, 163, 1397, 177), INK)
+    art.card((578, 170, 678, 310), '#ffffff', 6, 5)
+    art.box((581, 173, 675, 205), '#e57a6f')
+    for row in range(3):
+        for col in range(4):
+            x, y = 594 + col * 21, 222 + row * 26
+            art.box((x, y, x + 12, y + 12), '#d8c9a8' if (row, col) != (1, 2) else '#e57a6f')
+    art.card((24, 470, 150, 768), '#c9d3cf', 6, 6)
+    for y in (480, 576, 672):
+        art.card((36, y + 8, 138, y + 86), '#dfe6e2', 4, 4)
+        art.card((70, y + 40, 104, y + 52), '#8d9c96', 4, 3)
+    art.shape([(1238, 660), (1326, 660), (1314, 760), (1250, 760)], '#e08b5c', 5)
+    for dx, dy, r in ((-30, -36, 34), (26, -48, 36), (0, -92, 38), (-40, -110, 28), (40, -118, 30)):
+        art.oval((1282 + dx - r, 640 + dy - r, 1282 + dx + r, 640 + dy + r), '#7cbf7a', 5)
+    art.save('office.png')
+
+    art = Art(1920, 1080)
+    art.shape([(-10, 798), (1930, 798), (1930, 880), (-10, 880)], '#f1d7a6', 6)
+    art.shape([(-10, 880), (1930, 880), (1930, 1090), (-10, 1090)], '#d7b075', 6)
+    art.card((170, 760, 350, 806), '#ffffff', 4, 5)
+    art.line([(196, 774), (324, 774)], '#c7c7c7', 3)
+    art.line([(196, 788), (300, 788)], '#c7c7c7', 3)
+    art.card((430, 740, 560, 806), '#a9d2c4', 8, 5)
+    art.shape([(476, 742), (496, 700), (520, 712), (514, 742)], '#ffffff', 4)
+    art.card((610, 732, 680, 806), '#ffffff', 10, 5)
+    art.arc((664, 748, 704, 788), 270, 90, INK, 6)
+    art.box((616, 744, 674, 762), '#9ac67a')
+    art.shape([(1430, 704), (1700, 704), (1712, 806), (1418, 806)], '#b9c2cc', 6)
+    art.oval((1552, 742, 1578, 768), '#ffffff', 3)
+    art.card((1300, 766, 1390, 806), '#f7e07e', 4, 5)
+    art.save('office-desk.png')
+
+
+def thermometer():
+    art = Art(720, 500)
+    art.draw('rounded_rectangle', (190, 200, 560, 262), '#ffffff', radius=31 * SCALE, outline=INK, width=7 * SCALE)
+    art.oval((120, 178, 226, 284), '#ef5a4f', 7)
+    art.box((200, 218, 430, 244), '#ef5a4f', 12)
+    for x in range(260, 540, 28):
+        art.line([(x, 202), (x, 214 if x % 56 else 222)], INK, 3)
+    art.card((430, 300, 610, 380), '#fff3c4', 14, 6)
+    art.text((452, 304), '38.5℃', 44, '#d6423a')
+    for x0 in (150, 196):
+        art.arc((x0 - 40, 70, x0 + 10, 160), 200, 340, '#ef8a5a', 7)
+    art.save('thermometer.png')
+
+
+def animal_preview():
+    sheet = Art(1280, 525)
+    sheet.box((0, 0, 1279, 524), '#fbf1c7')
+    for index, (name, label, color) in enumerate([
+        ('mei', 'メイ', '#d9ecf7'), ('mei', 'メイ smile', '#d9ecf7'),
+        ('tanu', 'タヌ', '#e9dccd'), ('tanu', 'タヌ surprised', '#e9dccd'),
+    ]):
+        face = label.split(' ')[1] if ' ' in label else 'neutral'
+        x = 22 + index * 317
+        sheet.box((x, 22, x + 285, 503), color, 22)
+        with Image.open(ROOT / f'{name}-body.png') as body:
+            portrait = body.copy()
+        for layer in (face, 'open' if face != 'neutral' else 'closed'):
+            with Image.open(ROOT / f'{name}-{layer}.png') as image:
+                portrait.alpha_composite(image)
+        portrait.thumbnail((266 * SCALE, 392 * SCALE), Image.Resampling.LANCZOS)
+        sheet.image.alpha_composite(portrait, ((x + 142) * SCALE - portrait.width // 2, 31 * SCALE))
+        sheet.text((x + 36, 430), label, 28, '#213b36')
+    sheet.save('animal-preview.png')
+
+
 def character_preview():
     sheet = Art(1280, 525)
     sheet.box((0, 0, 1279, 524), '#eae4d6')
@@ -297,7 +594,18 @@ def character_preview():
     sheet.save('character-preview.png')
 
 
+def animals():
+    animal('mei')
+    animal('tanu')
+    thermometer()
+    animal_preview()
+    office()
+
+
 if __name__ == '__main__':
+    if sys.argv[1:] == ['animals']:
+        animals()
+        sys.exit()
     store()
     character('mika', True)
     character('ren', False)
@@ -307,3 +615,4 @@ if __name__ == '__main__':
     bag()
     reception()
     teaching_props()
+    animals()

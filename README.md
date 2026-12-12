@@ -8,7 +8,7 @@ V1.3 在仓库根目录执行 `npm run web`，然后打开 [本地工作台](htt
 
 各版本配套的需求、设计和验收见 [文档版本索引](docs/README.md)。
 
-首次安装、启动配音服务和制作视频可参照 [简明部署与操作手册](docs/Deployment_and_Usage.md)。
+首次安装、启动配音服务和制作视频可参照 [简明部署与操作手册](docs/Deployment_and_Usage.md)。已安装 Docker 时，可在仓库根目录运行 `docker compose up -d --build`，在 Linux 容器中同时启动工作台和 VOICEVOX，详见 [用 Docker 运行](docs/Deployment_and_Usage.md#用-docker-运行可选)。
 
 ## 环境
 
@@ -47,7 +47,7 @@ ffprobe -v error -show_streams -show_format -of json out/family-gift.mp4
 
 ## 角色选择与自定义
 
-内置四个分层角色 `mika`（美香）、`ren`（蓮）、`aoi`（葵）、`haru`（陽）。打开 [角色预览图](assets/character-preview.png) 比较外观，或运行 `npm run cli -- characters` 查看角色 ID、素材类型和默认声音。使用自己的清单时加 `--assets 路径/manifest.json`。
+内置四个分层角色 `mika`（美香）、`ren`（蓮）、`aoi`（葵）、`haru`（陽），以及扁平动物风格的 `mei`（羊）和 `tanu`（狸）。打开 [角色预览图](assets/character-preview.png) 和 [动物角色预览](assets/animal-preview.png) 比较外观，或运行 `npm run cli -- characters` 查看角色 ID、素材类型和默认声音。使用自己的清单时加 `--assets 路径/manifest.json`。
 
 在每个场景的 `cast` 中按 ID 选角。台词的 `speaker` 仍然填写 `left` 或 `right`，同一角色 ID 可以跨场景使用。
 
@@ -61,7 +61,7 @@ ffprobe -v error -show_streams -show_format -of json out/family-gift.mp4
 "my_actor": { "image": "portraits/my-actor.png", "voiceKey": "ren" }
 ```
 
-单图角色可配音、切近景和播放整张图的点头或摇头动效。分层角色可以额外切换表情并按声音变化更新口型，素材结构可参考内置角色。同一外观可通过 `voiceOverrides` 配合不同的声音。
+单图角色可配音、切近景和播放整张图的点头或摇头动效。分层角色可以额外切换表情并按声音变化更新口型，素材结构可参考内置角色。分层角色还可在清单中声明 `poses`（挥手、欢呼、扶额、托腮），在工作台的「动作与镜头」页配合鞠躬、入场退场等动作和汗滴、想法气泡等特效使用，规则见 [技术设计 10.5](docs/Japanese_Animation_Design_v1.0.md#105-角色姿势表演特效与入退场表演第一期)。同一外观可通过 `voiceOverrides` 配合不同的声音。
 
 ## 声音选择与试听
 
@@ -85,6 +85,6 @@ npm run cli -- preview-voice --voice kotaro --text "こんにちは。写真を�
 
 ## 素材署名
 
-美香、蓮、葵、陽、便利店、会客室、柜台、购物袋、照片、手帕和示例剧本为本项目原创。PNG 随仓库提供，也可用 `python tools/draw_assets.py` 和 Pillow 10.2.0 重建。字幕使用 Google Fonts 的 Noto Sans JP 和 Noto Sans SC，分别随附 SIL OFL 1.1 许可。 [Noto Sans JP](https://github.com/google/fonts/tree/main/ofl/notosansjp) · [Noto Sans SC](https://github.com/google/fonts/tree/main/ofl/notosanssc)
+美香、蓮、葵、陽、羊、狸、便利店、会客室、办公室、柜台、办公桌、购物袋、照片、手帕、体温计和示例剧本为本项目原创。PNG 随仓库提供，也可用 `python tools/draw_assets.py` 和 Pillow 10.2.0 重建。字幕使用 Google Fonts 的 Noto Sans JP 和 Noto Sans SC，分别随附 SIL OFL 1.1 许可。 [Noto Sans JP](https://github.com/google/fonts/tree/main/ofl/notosansjp) · [Noto Sans SC](https://github.com/google/fonts/tree/main/ofl/notosanssc)
 
 样片与试听按实际使用的预设署名，完整名单见 [声音目录](assets/voices.json)。MP4 也在 comment 中记录对应署名。发布样片或转发试听时一并保留署名与原音源使用条款。更换声音时按对应音源条款署名，并核对自身的 Remotion 使用许可。 [VOICEVOX 条款](https://voicevox.hiroshiba.jp/term/) · [四国めたん](https://voicevox.hiroshiba.jp/product/shikoku_metan/) · [VirVox 声库条款](https://www.virvoxproject.com/voicevoxの利用規約) · [小夜/SAYO 条款](https://316soramegu.wixsite.com/sayo-official/guideline) · [Remotion 许可](https://www.remotion.dev/pricing)

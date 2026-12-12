@@ -25,6 +25,18 @@ export function checkPerformance(scene: ModernScene, manifest: Manifest, file: s
       owners.set(prop.id, prop.initialHolder);
     }
   });
+  // 入场/退场：首个进出指令为「入场」的角色开场时不在画面上
+  const presence = scene.beats.flatMap((beat, index) => beat.type !== 'dialogue' ? [] : (beat.performance?.actors ?? [])
+    .map((cue, i) => ({cue, index, i})).filter(({cue}) => cue.action === 'enter' || cue.action === 'exit')
+    .sort((a, b) => a.cue.start - b.cue.start));
+  const present = new Set(scene.cast.map(actor => actor.id).filter(id => presence.find(({cue}) => cue.actor === id)?.cue.action !== 'enter'));
+  for (const {cue, index, i} of presence) {
+    const field = ['beats', index, 'performance', 'actors', i];
+    if (cue.action === 'enter' ? present.has(cue.actor) : !present.has(cue.actor)) {
+      invalid(field, cue.action === 'enter' ? `${cue.actor} is already on stage` : `${cue.actor} is not on stage`);
+    }
+    if (cue.action === 'enter') present.add(cue.actor); else present.delete(cue.actor);
+  }
   scene.beats.forEach((beat, index) => {
     if (beat.type !== 'dialogue') return;
     beat.addressees?.forEach((id, i) => {
@@ -38,14 +50,16 @@ export function checkPerformance(scene: ModernScene, manifest: Manifest, file: s
     for (const [i, action] of (data.actors ?? []).entries()) {
       const field = [...base, 'actors', i];
       const asset = actorAsset(action.actor, [...field, 'actor']);
-      if ((!action.action && !action.expression) || action.start >= action.end) invalid(field, 'Choose an action or expression and a nonempty interval');
+      if ((!action.action && !action.expression && !action.pose) || action.start >= action.end) invalid(field, 'Choose an action, pose or expression and a nonempty interval');
       if (action.expression && (!('expressions' in asset) || !asset.expressions[action.expression])) invalid([...field, 'expression'], 'The actor lacks this expression');
+      if (action.pose && (!('poses' in asset) || !asset.poses?.[action.pose])) invalid([...field, 'pose'], 'The actor lacks this pose');
       if (action.action === 'reach' || action.action === 'receive' || action.action === 'show_prop') {
         canHold(action.actor, [...field, 'actor']);
         if (!action.prop) invalid([...field, 'prop'], 'Choose a prop instance');
       }
       if (action.prop && !props.has(action.prop)) invalid([...field, 'prop'], `Unknown prop instance ${action.prop}`);
-      if (previous.some(other => other.actor === action.actor && (other.action && action.action || other.expression && action.expression) &&
+      if (previous.some(other => other.actor === action.actor &&
+          (other.action && action.action || other.expression && action.expression || other.pose && action.pose) &&
           other.start < action.end && action.start < other.end)) invalid(field, 'Overlapping actions for the same actor');
       previous.push(action);
     }
@@ -72,6 +86,13 @@ export function checkPerformance(scene: ModernScene, manifest: Manifest, file: s
         if (!owners.delete(cue.prop)) invalid(field, 'Only a held prop can be stowed');
       }
     }
+    (data.effects ?? []).forEach((cue, i) => {
+      const field = [...base, 'effects', i];
+      actorAsset(cue.actor, [...field, 'actor']);
+      if (cue.start >= cue.end) invalid(field, 'Choose a nonempty interval');
+      if (cue.type === 'thought' && (!cue.prop || !Object.hasOwn(manifest.props, cue.prop))) invalid([...field, 'prop'], 'A thought bubble needs a prop image');
+      if (cue.type !== 'thought' && cue.prop) invalid([...field, 'prop'], 'Only a thought bubble shows a prop');
+    });
     const times = new Set<number>();
     const background = manifest.backgrounds[scene.background];
     (data.camera ?? []).forEach((cue, i) => {

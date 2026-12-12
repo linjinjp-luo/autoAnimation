@@ -9,3 +9,4 @@ deliverables
 __pycache__
 assets/.workbench
 assets/.workbench-manifest.json*
+examples/*.mp4

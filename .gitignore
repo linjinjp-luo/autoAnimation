@@ -7,3 +7,4 @@ __pycache__/
 out/
 assets/.workbench/
 assets/.workbench-manifest.json*
+examples/*.mp4

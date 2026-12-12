@@ -289,9 +289,10 @@ function App() {
                     setSuggestion(result.performance);
                   })}>生成表演建议</button>
                   {suggestion && <div className="suggestion"><h3>待确认建议</h3>
-                    <ul>{suggestion.actors?.map((a, i) => <li key={`a${i}`}>{actorLabel(a.actor)} · {a.action ?? a.expression} · {a.start * 100}%～{a.end * 100}%</li>)}
+                    <ul>{suggestion.actors?.map((a, i) => <li key={`a${i}`}>{actorLabel(a.actor)} · {[a.action, a.pose, a.expression].filter(Boolean).join(' / ')} · {a.start * 100}%～{a.end * 100}%</li>)}
                       {suggestion.props?.map((p, i) => <li key={`p${i}`}>{p.type} · {p.prop} · {p.at * 100}%{p.type === 'handoff' && ` · ${actorLabel(p.from)} → ${actorLabel(p.to)}`}</li>)}
-                      {suggestion.camera?.map((c, i) => <li key={`c${i}`}>{c.type} · {c.at * 100}%</li>)}</ul>
+                      {suggestion.camera?.map((c, i) => <li key={`c${i}`}>{c.type} · {c.at * 100}%</li>)}
+                      {suggestion.effects?.map((e, i) => <li key={`e${i}`}>{actorLabel(e.actor)} · 特效 {e.type}{e.prop ? ` · ${e.prop}` : ''} · {e.start * 100}%～{e.end * 100}%</li>)}</ul>
                     <div className="control-row"><button onClick={() => {replaceLine({...line, performance: suggestion}); setSuggestion(undefined);}}>应用建议</button>
                       <button onClick={() => setSuggestion(undefined)}>舍弃建议</button></div>
                   </div>}
