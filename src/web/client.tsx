@@ -103,7 +103,7 @@ function App() {
   const busyOrRender = !!busy || job?.state === 'running';
   const actorLabel = (id: string) => scene?.cast.find(actor => actor.id === id)?.displayName ?? id;
   const actors = scene?.cast.map(actor => ({id: actor.id, label: actor.displayName})) ?? [];
-  const draftWarnings = [...warnings.filter(warning => warning.includes('分场')), ...(project?.scenes.flatMap(item => [
+  const draftWarnings = [...warnings.filter(warning => warning.includes('分场') || warning.startsWith('已跳过')), ...(project?.scenes.flatMap(item => [
     ...(!item.background ? [item.id + '：请选择支持当前人数的背景。'] : []),
     ...item.cast.filter(actor => !actor.assetId).map(actor => actor.displayName + '：请选择角色素材。'),
     ...item.beats.flatMap(beat => beat.type === 'dialogue' && beat.teaching && beat.teaching.effect !== 'card' && !beat.teaching.prop
