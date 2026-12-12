@@ -3,7 +3,7 @@ import {readFile} from 'node:fs/promises';
 import {test} from 'node:test';
 import {prepareDraft} from '../src/export/prepare.js';
 import {compileTimeline, SAMPLES_PER_FRAME, type MeasuredAudio} from '../src/timeline/index.js';
-import {parseDialogue} from '../src/web/ai.js';
+import {parseDialogue, readDialogue} from '../src/web/ai.js';
 
 const manifest = 'assets/manifest.json';
 test('AI input preserves named speakers, punctuation, order and dialogue whitespace', () => {
@@ -12,6 +12,22 @@ test('AI input preserves named speakers, punctuation, order and dialogue whitesp
     {id: 3, name: '田中', ja: 'きれい。'},
   ]);
   assert.throws(() => parseDialogue('発言者がありません。'), /第 1 行/);
+});
+
+test('AI input accepts speaker names on their own line and skips the lesson heading', () => {
+  const source = '第2課\n今日は早く帰らせていただけませんか。\n目標\n「風邪気味」\n今井：\nすみません、小林さん。\n' +
+    '小林:\r\n　今井、どうした。\n\n今井：はい、気をつけます。\n小林：\nお大事に。';
+  assert.deepEqual(readDialogue(source), {
+    heading: ['第2課', '今日は早く帰らせていただけませんか。', '目標', '「風邪気味」'],
+    lines: [
+      {id: 6, name: '今井', ja: 'すみません、小林さん。'}, {id: 8, name: '小林', ja: '今井、どうした。'},
+      {id: 10, name: '今井', ja: 'はい、気をつけます。'}, {id: 12, name: '小林', ja: 'お大事に。'},
+    ],
+  });
+  assert.throws(() => parseDialogue('今井：\n小林：はい。'), /第 1 行「今井：」后缺少台词/);
+  assert.throws(() => parseDialogue('今井：すみません。\n小林：\n'), /第 2 行「小林：」后缺少台词/);
+  assert.throws(() => parseDialogue('今井：\nすみません。\n途中の見出し\n小林：はい。'), /第 3 行需要/);
+  assert.throws(() => parseDialogue('第2課\n目標'), /第 1 行/);
 });
 
 test('three actors keep their identities after a swap and a longer line shifts the handoff', async () => {
