@@ -103,12 +103,16 @@ function App() {
   const busyOrRender = !!busy || job?.state === 'running';
   const actorLabel = (id: string) => scene?.cast.find(actor => actor.id === id)?.displayName ?? id;
   const actors = scene?.cast.map(actor => ({id: actor.id, label: actor.displayName})) ?? [];
-  const draftWarnings = [...warnings.filter(warning => warning.includes('分场') || warning.startsWith('已跳过')), ...(project?.scenes.flatMap(item => [
-    ...(!item.background ? [item.id + '：请选择支持当前人数的背景。'] : []),
-    ...item.cast.filter(actor => !actor.assetId).map(actor => actor.displayName + '：请选择角色素材。'),
-    ...item.beats.flatMap(beat => beat.type === 'dialogue' && beat.teaching && beat.teaching.effect !== 'card' && !beat.teaching.prop
-      ? ['「' + beat.teaching.term + '」缺少图片，请选道具或改为词卡。'] : []),
-  ]) ?? [])];
+  // 草稿待办按场景列出；多场时注明场景并可点击跳转，避免误以为当前场景没选上
+  const many = (project?.scenes.length ?? 0) > 1;
+  const draftWarnings: {text: string; scene?: number}[] = [
+    ...warnings.filter(warning => warning.includes('分场') || warning.startsWith('已跳过')).map(text => ({text})),
+    ...(project?.scenes.flatMap((item, index) => [
+      ...(!item.background ? ['请选择支持当前人数的背景。'] : []),
+      ...item.cast.filter(actor => !actor.assetId).map(actor => actor.displayName + '：请选择角色素材。'),
+      ...item.beats.flatMap(beat => beat.type === 'dialogue' && beat.teaching && beat.teaching.effect !== 'card' && !beat.teaching.prop
+        ? ['「' + beat.teaching.term + '」缺少图片，请选道具或改为词卡。'] : []),
+    ].map(text => ({text: (many ? `场景 ${index + 1}：` : '') + text, scene: index}))) ?? [])];
   const openProject = (next: Project) => {setProject(next); setScene(0); setLine(0); setTab('line'); setSuggestion(undefined); setWarnings([]);};
   function editScene(update: (scene: ModernScene) => ModernScene) {
     setProject(previous => previous && ({...previous, scenes: previous.scenes.map((item, index) => index === sceneIndex ? update(item) : item)}));
@@ -122,7 +126,7 @@ function App() {
         if (item.type !== 'dialogue') return item;
         const current = item.performance;
         if (!current && index !== lineIndex) return item;
-        return {...item, performance: {
+        return {...item, performance: {...current,
           actors: current?.actors?.filter(cue => cue.prop !== prop),
           props: current?.props?.filter(cue => cue.prop !== prop),
           camera: index === lineIndex ? [...(current?.camera ?? []).filter(cue => cue.at !== at), {type: 'prop_closeup', prop, at}] : current?.camera,
@@ -136,6 +140,14 @@ function App() {
       return {...self, cast: self.cast.map(actor => actor.id === id ? {...actor, ...patch}
         : patch.position === actor.position ? {...actor, position: original.position} : actor)};
     });
+    // 选素材时，同步给其他场景里尚未选素材的同名角色
+    const name = scene?.cast.find(actor => actor.id === id)?.displayName;
+    if (!patch.assetId || !name || !project) return;
+    const pending = project.scenes.some((item, index) => index !== sceneIndex && item.cast.some(actor => actor.displayName === name && !actor.assetId));
+    if (!pending) return;
+    setProject(previous => previous && ({...previous, scenes: previous.scenes.map((item, index) => index === sceneIndex ? item
+      : {...item, cast: item.cast.map(actor => actor.displayName === name && !actor.assetId ? {...actor, assetId: patch.assetId!} : actor)})}));
+    setNotice({text: `已把素材同步到其他场景中的「${name}」。`});
   }
   function removeActor(id: string) {
     if (!scene || scene.cast.length <= 1) return;
@@ -194,7 +206,9 @@ function App() {
                 const response = await fetch('/api/dialogue'); if (!response.ok) throw new Error('示例读取失败'); setSource(await response.text());
               })}>粘贴示例</button></div>
             {!configured && <small>AI 服务暂不可用，可先打开样例编辑并出片。</small>}
-            {draftWarnings.length > 0 && <ul className="warnings">{draftWarnings.map((warning, i) => <li key={i}>{warning}</li>)}</ul>}
+            {draftWarnings.length > 0 && <ul className="warnings">{draftWarnings.map((warning, i) => <li key={i}>
+              {warning.scene !== undefined && many ? <button className="link" onClick={() => {setScene(warning.scene!); setLine(0); setSuggestion(undefined);}}>{warning.text}</button> : warning.text}
+            </li>)}</ul>}
           </section>
           {project && <section className="panel scenes"><h2>场景</h2>
             <label>剧本标题<input value={project.title} onChange={event => setProject({...project, title: event.target.value})}/></label>
